@@ -1,0 +1,190 @@
+{
+  "_comment": [
+    "Trino file-based access control, rendered to rules.json by `make trino-secrets` (security/trino_secrets.py).",
+    "Rules are first-match per user. Design doc section 7.1.",
+    "Column masks are NOT written here: the `_generated_from` entry is replaced by rules compiled from",
+    "governance/policy.yaml (role x data class -> allow/mask/deny) and the column classifications in the dbt",
+    "schema files (config.meta.classification). __PSEUDONYM_SALT__ in the mask expressions is replaced by",
+    "TRINO_PSEUDONYM_SALT from .env, so identifier hashes cannot be reversed by hashing the public TCGA barcodes.",
+    "gym_researcher = a scoped research group that sees only BRCA/OV/UCEC rows (row filter) of the tables that",
+    "carry project_id."
+  ],
+  "catalogs": [
+    {
+      "user": "admin",
+      "catalog": ".*",
+      "allow": "all"
+    },
+    {
+      "user": "dbt",
+      "catalog": "system",
+      "allow": "read-only"
+    },
+    {
+      "user": "dbt|superset|data_engineer|bioinformatician|analyst|data_steward|gym_researcher",
+      "catalog": "iceberg",
+      "allow": "all"
+    }
+  ],
+  "schemas": [
+    {
+      "user": "admin",
+      "owner": true
+    },
+    {
+      "user": "dbt",
+      "catalog": "iceberg",
+      "schema": "silver|gold",
+      "owner": true
+    },
+    {
+      "user": "data_engineer",
+      "catalog": "iceberg",
+      "schema": "gold",
+      "owner": true
+    },
+    {
+      "owner": false
+    }
+  ],
+  "tables": [
+    {
+      "user": "admin",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP",
+        "GRANT_SELECT"
+      ]
+    },
+    {
+      "user": "dbt",
+      "catalog": "system",
+      "schema": "metadata",
+      "table": "(materialized_views|table_comments)",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "dbt",
+      "catalog": "iceberg",
+      "schema": "gold",
+      "table": "(mart_data_health|mart_cohort_overview)",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP",
+        "GRANT_SELECT"
+      ]
+    },
+    {
+      "user": "dbt",
+      "catalog": "iceberg",
+      "schema": "silver|gold",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP"
+      ]
+    },
+    {
+      "user": "dbt",
+      "catalog": "iceberg",
+      "schema": "audit",
+      "table": "(ingest_audit|source_release_check)",
+      "privileges": [
+        "SELECT",
+        "GRANT_SELECT"
+      ]
+    },
+    {
+      "user": "dbt",
+      "catalog": "iceberg",
+      "schema": "bronze|ml|audit",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "superset",
+      "catalog": "iceberg",
+      "schema": "gold|ml|audit",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "data_engineer",
+      "catalog": "iceberg",
+      "schema": "gold",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP"
+      ]
+    },
+    {
+      "user": "data_engineer",
+      "catalog": "iceberg",
+      "schema": "bronze|silver|ml|audit",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "bioinformatician",
+      "catalog": "iceberg",
+      "schema": "silver|gold|ml",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "_generated_from": "governance/policy.yaml: SELECT + column masks per masked role on protected tables (silver.clinical), compiled by governance/policy.py"
+    },
+    {
+      "user": "analyst",
+      "catalog": "iceberg",
+      "schema": "gold|ml",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "data_steward",
+      "catalog": "iceberg",
+      "schema": "bronze|silver|gold|ml|audit",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "gym_researcher",
+      "catalog": "iceberg",
+      "schema": "silver|gold",
+      "table": "dim_sample|expression_long|clinical|ref_marker_genes|mart_cohort_overview|mart_qc_sample|mart_batch_effect|mart_data_health",
+      "privileges": [
+        "SELECT"
+      ],
+      "filter": "project_id IN ('TCGA-BRCA', 'TCGA-OV', 'TCGA-UCEC')"
+    },
+    {
+      "user": "gym_researcher",
+      "catalog": "iceberg",
+      "schema": "silver",
+      "table": "dim_gene",
+      "privileges": [
+        "SELECT"
+      ]
+    }
+  ]
+}
