@@ -1,0 +1,15 @@
+omics:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      method: ldap
+      user: "{{ env_var('TRINO_USER', 'dbt') }}"
+      password: "{{ env_var('TRINO_PASSWORD_DBT') }}"
+      host: "{{ env_var('TRINO_HOST', 'localhost') }}"
+      port: "{{ env_var('TRINO_PORT', '8443') | as_number }}"
+      http_scheme: https
+      cert: "{{ env_var('TRINO_CA_CERT') }}"
+      database: iceberg
+      schema: gold
+      threads: 2

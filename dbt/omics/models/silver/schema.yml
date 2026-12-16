@@ -1,0 +1,144 @@
+---
+version: 2
+models:
+- name: dim_sample
+  description: 'One row per sample seen in expression or clinical data. Barcode parts
+    come from the 16-char TCGA sample barcode (no plate/center: Xena averages aliquots,
+    domain doc section 11). `is_representative` marks the one tumor and the one normal
+    sample kept per participant (BR-03); every other sample carries an `exclusion_reason`
+    (BR-05).
+
+'
+  columns:
+  - name: sample_id
+    data_type: varchar
+  - name: participant_id
+    data_type: varchar
+  - name: project_id
+    data_type: varchar
+    description: One of the 33 TCGA projects in var('tcga_projects') (DQ-04).
+  - name: tss
+    data_type: varchar
+    description: Tissue source site (barcode field 2), the batch variable available
+      in Xena data (BR-10).
+  - name: sample_type_code
+    data_type: varchar
+    description: 01-09 tumor, 10-19 normal (TCGA convention, BR-01).
+  - name: vial
+    data_type: varchar
+  - name: is_tumor
+    data_type: boolean
+  - name: is_normal
+    data_type: boolean
+  - name: has_expression
+    data_type: boolean
+  - name: has_clinical
+    data_type: boolean
+  - name: exclusion_reason
+    data_type: varchar
+  - name: is_representative
+    data_type: boolean
+- name: dim_gene
+  description: 'GENCODE v36 genes without version, one row per Ensembl gene. `_PAR_Y`
+    twins are dropped (always 0, domain doc section 11 #12). Symbols shared by several
+    Ensembl ids are kept and flagged (BR-06).
+
+'
+  columns:
+  - name: ensembl_id
+    data_type: varchar
+  - name: ensembl_version
+    data_type: integer
+  - name: ensembl_id_versioned
+    data_type: varchar
+    description: The id as Bronze carries it (join key to bronze.expression_long.gene_id).
+  - name: hgnc_symbol
+    data_type: varchar
+  - name: hgnc_id
+    data_type: varchar
+  - name: gene_type
+    data_type: varchar
+  - name: is_protein_coding
+    data_type: boolean
+  - name: is_ambiguous_symbol
+    data_type: boolean
+    description: True when another Ensembl gene has the same HGNC symbol.
+- name: expression_long
+  description: 'Protein-coding expression of every sample with a parseable barcode,
+    gene id without version. Incremental per project: rerunning a project replaces its
+    Silver partition and keeps the Bronze ingest_id.
+
+'
+  columns:
+  - name: sample_id
+    data_type: varchar
+  - name: gene_id
+    data_type: varchar
+  - name: value
+    data_type: double
+  - name: project_id
+    data_type: varchar
+    description: One of the 33 TCGA projects in var('tcga_projects') (DQ-04).
+  - name: ingest_id
+    data_type: varchar
+    description: Bronze load this row came from (lineage back to audit.ingest_audit
+      and the landed file).
+  - name: source_release
+    data_type: varchar
+    description: Source release of the Bronze load (manifest dataset_version, e.g.
+      gdc-dr40).
+- name: clinical
+  description: 'One row per sample with clinical data, the fields used downstream,
+    typed and with the source''s "not reported" / "unknown" spellings turned into
+    NULL. Sensitive columns (age, survival days, participant_id) get masks in Trino
+    (Task 11).
+
+'
+  columns:
+  - name: sample_id
+    data_type: varchar
+  - name: participant_id
+    data_type: varchar
+  - name: project_id
+    data_type: varchar
+    description: One of the 33 TCGA projects in var('tcga_projects') (DQ-04).
+  - name: sample_type_name
+    data_type: varchar
+  - name: gender
+    data_type: varchar
+  - name: race
+    data_type: varchar
+  - name: ethnicity
+    data_type: varchar
+  - name: vital_status
+    data_type: varchar
+  - name: age_at_diagnosis_years
+    data_type: double
+  - name: age_at_index
+    data_type: integer
+  - name: year_of_diagnosis
+    data_type: integer
+    description: Calendar year of diagnosis (1978-2013); the "era" batch proxy of
+      Task 10 (no sequencing date in Xena).
+  - name: days_to_death
+    data_type: double
+  - name: days_to_last_follow_up
+    data_type: double
+  - name: primary_diagnosis
+    data_type: varchar
+  - name: disease_type
+    data_type: varchar
+  - name: primary_site
+    data_type: varchar
+  - name: tissue_or_organ_of_origin
+    data_type: varchar
+  - name: tumor_stage
+    data_type: varchar
+  - name: stage_system
+    data_type: varchar
+    description: Which staging field tumor_stage came from (AJCC pathologic, AJCC
+      clinical, FIGO, ...).
+  - name: ingest_id
+    data_type: varchar
+  - name: source_release
+    data_type: varchar

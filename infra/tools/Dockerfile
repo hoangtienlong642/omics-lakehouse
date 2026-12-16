@@ -9,4 +9,4 @@ RUN apt-get update \
 ARG ICEBERG_VERSION=1.12.0
 RUN pip install --no-cache-dir \
     pyspark==3.5.9 dbt-trino==1.12.0 trino==0.340.0 pyiceberg==0.12.0 \
-    boto3 requests python-dotenv pytest pandas pyarrow
+    boto3 requests python-dotenv pytest pandas pyarrow great-expectations==1.25.0
