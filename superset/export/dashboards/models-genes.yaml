@@ -1,0 +1,256 @@
+dashboard_title: Mô hình và gene
+description: null
+css: ''
+slug: models-genes
+certified_by: Nhóm nền tảng dữ liệu (dbt Gold, đã kiểm thử)
+certification_details: Dựng từ các mart Gold của dbt đã kiểm thử
+published: true
+uuid: ee31f0ce-233d-57fd-9e27-0c8444d0f0a4
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID:
+    type: ROOT
+    id: ROOT_ID
+    children:
+    - GRID_ID
+  GRID_ID:
+    type: GRID
+    id: GRID_ID
+    children:
+    - ROW-0
+    - ROW-1
+    - ROW-2
+    - ROW-3
+    - ROW-4
+    - ROW-5
+    parents:
+    - ROOT_ID
+  HEADER_ID:
+    id: HEADER_ID
+    type: HEADER
+    meta:
+      text: Mô hình và gene
+  ROW-0:
+    type: ROW
+    id: ROW-0
+    children:
+    - MARKDOWN-0-0
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  MARKDOWN-0-0:
+    type: MARKDOWN
+    id: MARKDOWN-0-0
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-0
+    meta:
+      code: '**Mô hình và gene (BQ-06 đến BQ-11).** Phân loại 33 loại ung thư, so với cách đoán loại đông nhất (độ chính xác
+        cân bằng 0,03). *Chia theo bệnh nhân:* không bệnh nhân nào nằm ở cả hai phía. *Leave-TSS-out:* giấu hẳn một số nơi
+        lấy mẫu; mức sụt nhỏ (khoảng 0,02, không tính LAML chỉ có một nơi) cho thấy mô hình dựa vào sinh học của mô. Các cặp
+        hay nhầm là những loại gần nhau về sinh học.'
+      width: 12
+      height: 16
+  ROW-1:
+    type: ROW
+    id: ROW-1
+    children:
+    - CHART-mg_runs
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-mg_runs:
+    type: CHART
+    id: CHART-mg_runs
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-1
+    meta:
+      width: 12
+      height: 45
+      chartId: 0
+      uuid: 85b37f0e-1f4b-5d91-b814-c8e61707f028
+      sliceName: Các lần chạy mô hình và mức sụt khi leave-TSS-out
+  ROW-2:
+    type: ROW
+    id: ROW-2
+    children:
+    - CHART-mg_split
+    - CHART-mg_sample_type
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-mg_split:
+    type: CHART
+    id: CHART-mg_split
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-2
+    meta:
+      width: 6
+      height: 55
+      chartId: 0
+      uuid: 0d6ccb04-e9b3-5983-acdd-5df60e66d081
+      sliceName: Chia theo bệnh nhân so với leave-TSS-out (loại có từ 2 nơi lấy mẫu)
+  CHART-mg_sample_type:
+    type: CHART
+    id: CHART-mg_sample_type
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-2
+    meta:
+      width: 6
+      height: 55
+      chartId: 0
+      uuid: 2a9c380d-27d4-5d10-b999-2c8b304eebef
+      sliceName: Độ đúng theo loại mẫu (logreg + ANOVA-L1)
+  ROW-3:
+    type: ROW
+    id: ROW-3
+    children:
+    - CHART-mg_confusion
+    - CHART-mg_f1
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-mg_confusion:
+    type: CHART
+    id: CHART-mg_confusion
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-3
+    meta:
+      width: 7
+      height: 80
+      chartId: 0
+      uuid: 2f41a213-a46d-559f-834e-2463e5e59269
+      sliceName: Loại nào bị nhầm thành loại nào (logreg + ANOVA-L1)
+  CHART-mg_f1:
+    type: CHART
+    id: CHART-mg_f1
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-3
+    meta:
+      width: 5
+      height: 80
+      chartId: 0
+      uuid: 6c011825-5ae9-55b0-adae-9c4e4f936482
+      sliceName: Điểm F1 theo loại ung thư (logreg + ANOVA-L1)
+  ROW-4:
+    type: ROW
+    id: ROW-4
+    children:
+    - CHART-mg_markers
+    - CHART-mg_stable
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-mg_markers:
+    type: CHART
+    id: CHART-mg_markers
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-4
+    meta:
+      width: 6
+      height: 60
+      chartId: 0
+      uuid: 5274b0bf-79d5-50df-b031-90bd3434450b
+      sliceName: Marker đã biết trong 25 gene đứng đầu mỗi loại (logreg + ANOVA-L1)
+  CHART-mg_stable:
+    type: CHART
+    id: CHART-mg_stable
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-4
+    meta:
+      width: 6
+      height: 60
+      chartId: 0
+      uuid: 92cb19af-0df3-574a-a335-884bad1f7931
+      sliceName: Gene được chọn ở mọi fold
+  ROW-5:
+    type: ROW
+    id: ROW-5
+    children:
+    - CHART-mg_top_genes
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-mg_top_genes:
+    type: CHART
+    id: CHART-mg_top_genes
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-5
+    meta:
+      width: 12
+      height: 60
+      chartId: 0
+      uuid: e535200f-817c-5667-9526-983bb18f4b80
+      sliceName: 5 gene quan trọng nhất mỗi loại (logreg + ANOVA-L1)
+metadata:
+  color_scheme: supersetColors
+  refresh_frequency: 0
+  expanded_slices: {}
+  label_colors: {}
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  native_filter_configuration:
+  - id: NATIVE_FILTER-b4950978
+    type: NATIVE_FILTER
+    name: Loại ung thư
+    filterType: filter_select
+    description: Mã project TCGA; chart tổng hợp không đổi theo bộ lọc
+    targets:
+    - datasetUuid: db0475bc-598b-5fae-af81-96e9d6f68701
+      column:
+        name: project_id
+    controlValues:
+      multiSelect: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      inverseSelection: false
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+  shared_label_colors: []
+  color_scheme_domain: []
+version: 1.0.0

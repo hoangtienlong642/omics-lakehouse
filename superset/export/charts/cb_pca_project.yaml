@@ -1,0 +1,62 @@
+slice_name: PCA tập mẫu, tô theo loại ung thư
+description: 'BQ-03. Nguồn: gold.mart_batch_effect.'
+certified_by: null
+certification_details: null
+viz_type: bubble_v2
+params:
+  viz_type: bubble_v2
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: stage = 'raw'
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_b6f4989f
+  row_limit: 20000
+  entity: sample_id
+  series: project_id
+  x:
+    expressionType: SQL
+    sqlExpression: MAX(pc1)
+    label: Thành phần chính 1
+    optionName: metric_88bff5b6
+    hasCustomLabel: true
+  y:
+    expressionType: SQL
+    sqlExpression: MAX(pc2)
+    label: Thành phần chính 2
+    optionName: metric_706fd12a
+    hasCustomLabel: true
+  size:
+    expressionType: SQL
+    sqlExpression: COUNT(*)
+    label: Số mẫu
+    optionName: metric_35ce8646
+    hasCustomLabel: true
+  max_bubble_size: '5'
+  opacity: 0.6
+  show_legend: true
+  x_axis_label: Thành phần chính 1
+  y_axis_label: Thành phần chính 2
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["sample_id", "project_id"],
+  "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(pc1)", "label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 1", "optionName":
+  "metric_88bff5b6", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression": "MAX(pc2)", "label": "Th\u00e0nh
+  ph\u1ea7n ch\u00ednh 2", "optionName": "metric_706fd12a", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression":
+  "COUNT(*)", "label": "S\u1ed1 m\u1eabu", "optionName": "metric_35ce8646", "hasCustomLabel": true}], "filters": [], "orderby":
+  [[{"expressionType": "SQL", "sqlExpression": "MAX(pc1)", "label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 1", "optionName": "metric_88bff5b6",
+  "hasCustomLabel": true}, false]], "row_limit": 20000, "extras": {"where": "(stage = ''raw'')", "having": ""}, "time_range":
+  "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data":
+  {}, "applied_time_extras": {}}], "form_data": {"viz_type": "bubble_v2", "adhoc_filters": [{"expressionType": "SQL", "clause":
+  "WHERE", "sqlExpression": "stage = ''raw''", "subject": null, "operator": null, "comparator": null, "filterOptionName":
+  "f_b6f4989f"}], "row_limit": 20000, "entity": "sample_id", "series": "project_id", "x": {"expressionType": "SQL", "sqlExpression":
+  "MAX(pc1)", "label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 1", "optionName": "metric_88bff5b6", "hasCustomLabel": true}, "y":
+  {"expressionType": "SQL", "sqlExpression": "MAX(pc2)", "label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 2", "optionName": "metric_706fd12a",
+  "hasCustomLabel": true}, "size": {"expressionType": "SQL", "sqlExpression": "COUNT(*)", "label": "S\u1ed1 m\u1eabu", "optionName":
+  "metric_35ce8646", "hasCustomLabel": true}, "max_bubble_size": "5", "opacity": 0.6, "show_legend": true, "x_axis_label":
+  "Th\u00e0nh ph\u1ea7n ch\u00ednh 1", "y_axis_label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 2"}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: 1e83db3e-f171-568a-8ff8-90f15fa00d30
+version: 1.0.0
+dataset_uuid: 00b923dd-cdfd-5c85-80a9-f29020553ada

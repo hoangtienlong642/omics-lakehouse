@@ -1,0 +1,30 @@
+slice_name: 'Gene ổn định: bước tiếp theo'
+description: 'decision. Nguồn: gold.mart_decision_gene_shortlist.'
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  adhoc_filters: []
+  row_limit: 1000
+  query_mode: raw
+  all_columns:
+  - hgnc_symbol
+  - category
+  - n_runs_selecting
+  - strongest_for_project
+  - recommended_action
+  order_by_cols:
+  - '["category", true]'
+  server_pagination: false
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["hgnc_symbol", "category",
+  "n_runs_selecting", "strongest_for_project", "recommended_action"], "metrics": [], "filters": [], "orderby": [], "row_limit":
+  1000, "extras": {"where": "", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [],
+  "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "table",
+  "adhoc_filters": [], "row_limit": 1000, "query_mode": "raw", "all_columns": ["hgnc_symbol", "category", "n_runs_selecting",
+  "strongest_for_project", "recommended_action"], "order_by_cols": ["[\"category\", true]"], "server_pagination": false},
+  "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 637737d6-0a0d-5e4d-a480-3e06d3c2a8e8
+version: 1.0.0
+dataset_uuid: 38003158-fc9f-533a-bc40-76fa5c60461f

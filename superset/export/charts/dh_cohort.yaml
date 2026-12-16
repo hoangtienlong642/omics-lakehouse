@@ -1,0 +1,28 @@
+slice_name: Số mẫu dùng để huấn luyện
+description: 'BQ-01. Nguồn: gold.mart_cohort_overview.'
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  adhoc_filters: []
+  row_limit: 1000
+  metric:
+    expressionType: SQL
+    sqlExpression: SUM(n_ml_cohort)
+    label: Số mẫu
+    optionName: metric_35ce8646
+    hasCustomLabel: true
+  y_axis_format: SMART_NUMBER
+  header_font_size: 0.4
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": [], "metrics": [{"expressionType":
+  "SQL", "sqlExpression": "SUM(n_ml_cohort)", "label": "S\u1ed1 m\u1eabu", "optionName": "metric_35ce8646", "hasCustomLabel":
+  true}], "filters": [], "orderby": [], "row_limit": 1000, "extras": {"where": "", "having": ""}, "time_range": "No filter",
+  "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras":
+  {}}], "form_data": {"viz_type": "big_number_total", "adhoc_filters": [], "row_limit": 1000, "metric": {"expressionType":
+  "SQL", "sqlExpression": "SUM(n_ml_cohort)", "label": "S\u1ed1 m\u1eabu", "optionName": "metric_35ce8646", "hasCustomLabel":
+  true}, "y_axis_format": "SMART_NUMBER", "header_font_size": 0.4}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 6dda28d5-2c91-53e1-90d4-96730b20e18c
+version: 1.0.0
+dataset_uuid: f29db370-602c-5cef-9260-a48a88e8c901

@@ -1,0 +1,109 @@
+dashboard_title: Danh mục loại ung thư
+description: null
+css: ''
+slug: cancer-types
+certified_by: Nhóm nền tảng dữ liệu (dbt Gold, đã kiểm thử)
+certification_details: Dựng từ các mart Gold của dbt đã kiểm thử
+published: true
+uuid: 1fccaccc-fd60-5770-a716-eefc796f1c29
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID:
+    type: ROOT
+    id: ROOT_ID
+    children:
+    - GRID_ID
+  GRID_ID:
+    type: GRID
+    id: GRID_ID
+    children:
+    - ROW-0
+    - ROW-1
+    parents:
+    - ROOT_ID
+  HEADER_ID:
+    id: HEADER_ID
+    type: HEADER
+    meta:
+      text: Danh mục loại ung thư
+  ROW-0:
+    type: ROW
+    id: ROW-0
+    children:
+    - MARKDOWN-0-0
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  MARKDOWN-0-0:
+    type: MARKDOWN
+    id: MARKDOWN-0-0
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-0
+    meta:
+      code: '**Danh mục loại ung thư.** Tra mã dùng trên các trang khác (ví dụ READ = ung thư trực tràng). Tên tiếng Anh là
+        tên project của GDC; tên tiếng Việt do nhóm dự án dịch, chưa được chuyên gia y khoa rà.'
+      width: 12
+      height: 12
+  ROW-1:
+    type: ROW
+    id: ROW-1
+    children:
+    - CHART-ct_names
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-ct_names:
+    type: CHART
+    id: CHART-ct_names
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-1
+    meta:
+      width: 12
+      height: 100
+      chartId: 0
+      uuid: 41274201-8242-5def-8da7-4fac46b479eb
+      sliceName: Bảng mã loại ung thư TCGA
+metadata:
+  color_scheme: supersetColors
+  refresh_frequency: 0
+  expanded_slices: {}
+  label_colors: {}
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  native_filter_configuration:
+  - id: NATIVE_FILTER-0e9877fe
+    type: NATIVE_FILTER
+    name: Loại ung thư
+    filterType: filter_select
+    description: Mã project TCGA; chart tổng hợp không đổi theo bộ lọc
+    targets:
+    - datasetUuid: c4163138-8821-5496-abd5-513967327016
+      column:
+        name: project_id
+    controlValues:
+      multiSelect: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      inverseSelection: false
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+  shared_label_colors: []
+  color_scheme_domain: []
+version: 1.0.0

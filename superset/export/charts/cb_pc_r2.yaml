@@ -1,0 +1,59 @@
+slice_name: Mỗi biến giải thích bao nhiêu biến thiên (PC1 đến PC3)
+description: 'BQ-03. Nguồn: gold.mart_pc_association.'
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: scope = 'all'
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_ce467fa6
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: component <= 3
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_656e1148
+  row_limit: 1000
+  x_axis: variable_vi
+  groupby:
+  - component
+  metrics:
+  - expressionType: SQL
+    sqlExpression: MAX(r2_excess)
+    label: R² vượt mức ngẫu nhiên
+    optionName: metric_1f2671b7
+    hasCustomLabel: true
+  orientation: vertical
+  x_axis_sort: R² vượt mức ngẫu nhiên
+  x_axis_sort_asc: false
+  show_legend: true
+  rich_tooltip: true
+  y_axis_format: SMART_NUMBER
+  x_axis_title_margin: 30
+  xAxisLabelRotation: 45
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["variable_vi", "component"],
+  "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(r2_excess)", "label": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu
+  nhi\u00ean", "optionName": "metric_1f2671b7", "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL",
+  "sqlExpression": "MAX(r2_excess)", "label": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "optionName": "metric_1f2671b7",
+  "hasCustomLabel": true}, false]], "row_limit": 1000, "extras": {"where": "(scope = ''all'') AND (component <= 3)", "having":
+  ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {},
+  "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "echarts_timeseries_bar", "adhoc_filters":
+  [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "scope = ''all''", "subject": null, "operator": null, "comparator":
+  null, "filterOptionName": "f_ce467fa6"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "component <= 3",
+  "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_656e1148"}], "row_limit": 1000, "x_axis":
+  "variable_vi", "groupby": ["component"], "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(r2_excess)", "label":
+  "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "optionName": "metric_1f2671b7", "hasCustomLabel": true}], "orientation":
+  "vertical", "x_axis_sort": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "x_axis_sort_asc": false, "show_legend":
+  true, "rich_tooltip": true, "y_axis_format": "SMART_NUMBER", "x_axis_title_margin": 30, "xAxisLabelRotation": 45}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 0f34eeda-f183-5636-bc5f-b8feb59c21dd
+version: 1.0.0
+dataset_uuid: 55e42968-cc4f-5c3f-b8a4-64a418b4bec6

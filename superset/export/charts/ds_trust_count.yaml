@@ -1,0 +1,59 @@
+slice_name: Số loại ung thư theo mức tin cậy (logreg + ANOVA-L1)
+description: 'decision. Nguồn: gold.mart_decision_class_trust.'
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: is_latest
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_4b17fbb1
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: run_name = 'logreg-anova_l1-patient-s42'
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_8aca2267
+  row_limit: 1000
+  x_axis: trust_level
+  groupby:
+  - certainty
+  metrics:
+  - expressionType: SQL
+    sqlExpression: COUNT(*)
+    label: Số loại
+    optionName: metric_cd3bb97c
+    hasCustomLabel: true
+  orientation: vertical
+  x_axis_sort: Số loại
+  x_axis_sort_asc: false
+  show_legend: true
+  rich_tooltip: true
+  y_axis_format: SMART_NUMBER
+  x_axis_title_margin: 30
+  xAxisLabelRotation: 45
+  stack: true
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["trust_level", "certainty"],
+  "metrics": [{"expressionType": "SQL", "sqlExpression": "COUNT(*)", "label": "S\u1ed1 lo\u1ea1i", "optionName": "metric_cd3bb97c",
+  "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression": "COUNT(*)", "label": "S\u1ed1
+  lo\u1ea1i", "optionName": "metric_cd3bb97c", "hasCustomLabel": true}, false]], "row_limit": 1000, "extras": {"where": "(is_latest)
+  AND (run_name = ''logreg-anova_l1-patient-s42'')", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers":
+  [], "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type":
+  "echarts_timeseries_bar", "adhoc_filters": [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "is_latest", "subject":
+  null, "operator": null, "comparator": null, "filterOptionName": "f_4b17fbb1"}, {"expressionType": "SQL", "clause": "WHERE",
+  "sqlExpression": "run_name = ''logreg-anova_l1-patient-s42''", "subject": null, "operator": null, "comparator": null, "filterOptionName":
+  "f_8aca2267"}], "row_limit": 1000, "x_axis": "trust_level", "groupby": ["certainty"], "metrics": [{"expressionType": "SQL",
+  "sqlExpression": "COUNT(*)", "label": "S\u1ed1 lo\u1ea1i", "optionName": "metric_cd3bb97c", "hasCustomLabel": true}], "orientation":
+  "vertical", "x_axis_sort": "S\u1ed1 lo\u1ea1i", "x_axis_sort_asc": false, "show_legend": true, "rich_tooltip": true, "y_axis_format":
+  "SMART_NUMBER", "x_axis_title_margin": 30, "xAxisLabelRotation": 45, "stack": true}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: 7ced4486-e1d9-5c30-9e83-0696909b2974
+version: 1.0.0
+dataset_uuid: 50d43232-4b91-5952-8f4c-ba94b8cf254d

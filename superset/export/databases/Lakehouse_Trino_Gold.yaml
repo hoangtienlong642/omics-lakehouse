@@ -1,0 +1,19 @@
+database_name: Lakehouse (Trino Gold)
+sqlalchemy_uri: trino://superset:XXXXXXXXXX@trino:8443/iceberg
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+impersonate_user: true
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  engine_params:
+    connect_args:
+      http_scheme: https
+      verify: /app/certs/trino-ca.crt
+  metadata_params: {}
+  schemas_allowed_for_file_upload: []
+uuid: f94b4ed3-0ff8-5b4b-94c9-015bbd69fcd6
+version: 1.0.0

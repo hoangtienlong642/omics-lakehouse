@@ -128,3 +128,45 @@ services:
       - ./infra/trino/etc/worker.config.properties:/etc/trino/config.properties:ro
       - ./infra/trino/etc/catalog/iceberg.properties:/etc/trino/catalog/iceberg.properties:ro
     networks: [lakehouse]
+
+  
+  superset: &superset
+    build: ./infra/superset
+    image: omics-superset:local
+    mem_limit: 1536m
+    env_file: .env
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SERVER_WORKER_AMOUNT: "2"
+    volumes:
+      - ./infra/superset/pythonpath/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./infra/trino/etc/tls/trino-ca.crt:/app/certs/trino-ca.crt:ro
+    depends_on:
+      superset-init: {condition: service_completed_successfully}
+    ports:
+      - "127.0.0.1:8088:8088"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8088/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    networks: [lakehouse]
+
+  superset-init:
+    <<: *superset
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: []
+    healthcheck:
+      disable: true
+    # one line per step: a folded YAML block keeps newlines on more-indented lines, which once split
+    # create-admin in two (and `|| true` hid it)
+    command:
+      - bash
+      - -c
+      - >-
+        superset db upgrade &&
+        { superset fab create-admin --username admin --firstname Platform --lastname Admin --email admin@example.invalid --password "$$SUPERSET_ADMIN_PASSWORD" || true; } &&
+        superset fab reset-password --username admin --password "$$SUPERSET_ADMIN_PASSWORD" &&
+        superset init

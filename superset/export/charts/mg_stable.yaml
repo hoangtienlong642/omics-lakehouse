@@ -1,0 +1,65 @@
+slice_name: Gene được chọn ở mọi fold
+description: 'BQ-07. Nguồn: gold.mart_feature_stability.'
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: is_latest
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_a1380483
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: split = 'patient'
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_87c8f5ab
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: selection_frequency = 1
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_92749100
+  row_limit: 60
+  query_mode: aggregate
+  groupby:
+  - hgnc_symbol
+  - known_marker_vi
+  metrics:
+  - &id001
+    expressionType: SQL
+    sqlExpression: COUNT(DISTINCT run_id)
+    label: Số lần chạy chọn gene này ở mọi fold
+    optionName: metric_378fc183
+    hasCustomLabel: true
+  order_desc: true
+  timeseries_limit_metric: *id001
+  server_pagination: false
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["hgnc_symbol", "known_marker_vi"],
+  "metrics": [{"expressionType": "SQL", "sqlExpression": "COUNT(DISTINCT run_id)", "label": "S\u1ed1 l\u1ea7n ch\u1ea1y ch\u1ecdn
+  gene n\u00e0y \u1edf m\u1ecdi fold", "optionName": "metric_378fc183", "hasCustomLabel": true}], "filters": [], "orderby":
+  [[{"expressionType": "SQL", "sqlExpression": "COUNT(DISTINCT run_id)", "label": "S\u1ed1 l\u1ea7n ch\u1ea1y ch\u1ecdn gene
+  n\u00e0y \u1edf m\u1ecdi fold", "optionName": "metric_378fc183", "hasCustomLabel": true}, false]], "row_limit": 60, "extras":
+  {"where": "(is_latest) AND (split = ''patient'') AND (selection_frequency = 1)", "having": ""}, "time_range": "No filter",
+  "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras":
+  {}}], "form_data": {"viz_type": "table", "adhoc_filters": [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression":
+  "is_latest", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_a1380483"}, {"expressionType":
+  "SQL", "clause": "WHERE", "sqlExpression": "split = ''patient''", "subject": null, "operator": null, "comparator": null,
+  "filterOptionName": "f_87c8f5ab"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "selection_frequency =
+  1", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_92749100"}], "row_limit": 60, "query_mode":
+  "aggregate", "groupby": ["hgnc_symbol", "known_marker_vi"], "metrics": [{"expressionType": "SQL", "sqlExpression": "COUNT(DISTINCT
+  run_id)", "label": "S\u1ed1 l\u1ea7n ch\u1ea1y ch\u1ecdn gene n\u00e0y \u1edf m\u1ecdi fold", "optionName": "metric_378fc183",
+  "hasCustomLabel": true}], "order_desc": true, "timeseries_limit_metric": {"expressionType": "SQL", "sqlExpression": "COUNT(DISTINCT
+  run_id)", "label": "S\u1ed1 l\u1ea7n ch\u1ea1y ch\u1ecdn gene n\u00e0y \u1edf m\u1ecdi fold", "optionName": "metric_378fc183",
+  "hasCustomLabel": true}, "server_pagination": false}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 92cb19af-0df3-574a-a335-884bad1f7931
+version: 1.0.0
+dataset_uuid: 76cde42e-03e0-5382-87f9-902a9fcec2b8
