@@ -1,0 +1,176 @@
+table_name: mart_decision_class_trust
+main_dttm_col: null
+description: 'Quyết định: loại ung thư nào dùng được kết quả dự đoán'
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: gold
+catalog: null
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: '{"certification": {"certified_by": "Nh\u00f3m n\u1ec1n t\u1ea3ng d\u1eef li\u1ec7u (dbt Gold, \u0111\u00e3 ki\u1ec3m
+  th\u1eed)", "details": "Quy\u1ebft \u0111\u1ecbnh: lo\u1ea1i ung th\u01b0 n\u00e0o d\u00f9ng \u0111\u01b0\u1ee3c k\u1ebft
+  qu\u1ea3 d\u1ef1 \u0111o\u00e1n"}}'
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 50d43232-4b91-5952-8f4c-ba94b8cf254d
+metrics:
+- metric_name: count
+  verbose_name: Số dòng
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: run_id
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: run_name
+  verbose_name: Lần chạy
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: split
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: is_latest
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: project_id
+  verbose_name: Loại ung thư
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: support
+  verbose_name: Số mẫu
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: precision
+  verbose_name: Precision (đoán là đúng)
+  is_dttm: false
+  is_active: true
+  type: DOUBLE
+  advanced_data_type: null
+  groupby: false
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: recall
+  verbose_name: Recall (nhận ra được)
+  is_dttm: false
+  is_active: true
+  type: DOUBLE
+  advanced_data_type: null
+  groupby: false
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: trust_level
+  verbose_name: Mức tin cậy
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: certainty
+  verbose_name: Độ chắc chắn
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: top_confused_with
+  verbose_name: Hay nhầm với
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: recommendation
+  verbose_name: Khuyến nghị
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: f94b4ed3-0ff8-5b4b-94c9-015bbd69fcd6

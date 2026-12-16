@@ -1,0 +1,31 @@
+slice_name: Bảng mã loại ung thư TCGA
+description: 'reference. Nguồn: gold.mart_cancer_type.'
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  adhoc_filters: []
+  row_limit: 1000
+  query_mode: raw
+  all_columns:
+  - project_id
+  - short_code
+  - name_vi
+  - organ_vi
+  - name_en
+  order_by_cols:
+  - '["project_id", true]'
+  server_pagination: false
+  include_search: true
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_id", "short_code",
+  "name_vi", "organ_vi", "name_en"], "metrics": [], "filters": [], "orderby": [], "row_limit": 1000, "extras": {"where": "",
+  "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params":
+  {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "table", "adhoc_filters": [], "row_limit":
+  1000, "query_mode": "raw", "all_columns": ["project_id", "short_code", "name_vi", "organ_vi", "name_en"], "order_by_cols":
+  ["[\"project_id\", true]"], "server_pagination": false, "include_search": true}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: 41274201-8242-5def-8da7-4fac46b479eb
+version: 1.0.0
+dataset_uuid: c4163138-8821-5496-abd5-513967327016

@@ -1,0 +1,30 @@
+slice_name: Biến kỹ thuật trùng với loại ung thư đến đâu (Cramér's V)
+description: 'BQ-04. Nguồn: gold.mart_batch_confounding.'
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  adhoc_filters: []
+  row_limit: 1000
+  query_mode: raw
+  all_columns:
+  - batch_var_vi
+  - cramers_v
+  - confounding_vi
+  - n_batch_levels
+  - pct_batch_levels_in_one_label
+  - n
+  order_by_cols: []
+  server_pagination: false
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["batch_var_vi", "cramers_v",
+  "confounding_vi", "n_batch_levels", "pct_batch_levels_in_one_label", "n"], "metrics": [], "filters": [], "orderby": [],
+  "row_limit": 1000, "extras": {"where": "", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers":
+  [], "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type":
+  "table", "adhoc_filters": [], "row_limit": 1000, "query_mode": "raw", "all_columns": ["batch_var_vi", "cramers_v", "confounding_vi",
+  "n_batch_levels", "pct_batch_levels_in_one_label", "n"], "order_by_cols": [], "server_pagination": false}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: d3ae3601-515b-5e17-b417-1be1ec30702e
+version: 1.0.0
+dataset_uuid: 3736a679-b854-59c6-975c-43d00e902fc8
