@@ -12,14 +12,19 @@ before these models run. Configure `TRINO_PASSWORD_DBT` and `TRINO_CA_CERT`
 along with the optional host, port, and user variables in `profiles.yml`.
 
 Build QC one project at a time to keep the exact median query within Trino's
-memory budget. For each loaded project, run:
+memory budget. The runner discovers project IDs from Silver, builds each QC
+partition, then builds the shared cohort models:
 
 ```bash
-dbt run -s mart_qc_sample --vars '{projects: [TCGA-CHOL]}' --project-dir dbt/omics
+make gold
 ```
 
-After every project's QC partition is present, build the shared tables:
+To rebuild named projects:
 
 ```bash
-dbt run -s ml_cohort mart_cohort_overview --project-dir dbt/omics
+make gold PROJECTS="TCGA-CHOL TCGA-BRCA"
 ```
+
+The runner expects `dbt` on `PATH`; set `DBT_BIN` to a different executable
+when needed. It stops on the first failed dbt command so the shared Gold
+models are built only after all requested QC partitions succeed.

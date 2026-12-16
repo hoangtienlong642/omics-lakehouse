@@ -12,3 +12,9 @@ up: env trino-secrets
 
 down:
 	docker compose down
+
+# Build Gold QC one project at a time, then the shared cohort models.
+# PROJECTS="TCGA-CHOL TCGA-BRCA" limits the build; empty discovers all Silver projects.
+.PHONY: gold
+gold:
+	python3 scripts/build_gold.py
