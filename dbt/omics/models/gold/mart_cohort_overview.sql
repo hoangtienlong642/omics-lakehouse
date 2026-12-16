@@ -23,7 +23,7 @@ select
     coalesce(max(co.n_qc_excluded), 0)                                          as n_qc_excluded,
     coalesce(max(co.n_ml_cohort), 0)                                            as n_ml_cohort,
     count(distinct case when d.has_expression then d.tss end)                   as n_tss
-from {{ source('silver', 'dim_sample') }} d
+from {{ ref('dim_sample') }} d
 left join qc on qc.project_id = d.project_id
 left join cohort co on co.project_id = d.project_id
 group by d.project_id

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: iceberg
+    schema: bronze
+    tables:
+      - name: expression_long
+      - name: clinical_long
+      - name: ref_gene_annotation

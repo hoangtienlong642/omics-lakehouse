@@ -4,13 +4,14 @@
           unique_key='project_id', on_schema_change='fail',
           properties={'partitioning': "ARRAY['project_id']"}) }}
 {% set projects = var('projects', []) %}
-{% if projects | length != 1 %}
-    {{ exceptions.raise_compiler_error("mart_qc_sample requires exactly one project: --vars '{projects: [TCGA-CHOL]}'") }}
+{% if execute and (projects | length != 1 or projects[0] not in var('tcga_projects')) %}
+    {{ exceptions.raise_compiler_error("mart_qc_sample requires one of the 33 TCGA projects: --vars '{projects: [TCGA-CHOL]}'") }}
 {% endif %}
+{% set project_id = projects[0] if projects else '__PROJECT_REQUIRED__' %}
 with batch as (
     select distinct project_id, ingest_id
-    from {{ source('silver', 'expression_long') }}
-    where project_id = '{{ projects[0] }}'
+    from {{ ref('expression_long') }}
+    where project_id = '{{ project_id }}'
 ),
 stats as (
     select
@@ -24,7 +25,7 @@ stats as (
         avg(e.value)                                            as mean_expr,
         stddev_samp(e.value)                                    as sd_expr,
         avg(case when e.value = 0 then 1e0 else 0e0 end)        as zero_fraction
-    from {{ source('silver', 'expression_long') }} e
+    from {{ ref('expression_long') }} e
     where e.project_id in (select project_id from batch)
     group by e.project_id, e.sample_id
 ),
@@ -68,6 +69,6 @@ select
     q.zero_fraction,
     q.robust_z,
     b.ingest_id
-from {{ source('silver', 'dim_sample') }} d
+from {{ ref('dim_sample') }} d
 join batch b on b.project_id = d.project_id
 left join scored q on q.sample_id = d.sample_id
