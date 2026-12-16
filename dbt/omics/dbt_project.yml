@@ -1,0 +1,14 @@
+name: omics
+version: "0.1.0"
+config-version: 2
+profile: omics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  omics:
+    gold:
+      +schema: gold
+      +materialized: table
+      +on_table_exists: replace

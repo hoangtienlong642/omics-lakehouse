@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: silver
+    database: iceberg
+    schema: silver
+    tables:
+      - name: dim_sample
+      - name: expression_long
+      - name: clinical
