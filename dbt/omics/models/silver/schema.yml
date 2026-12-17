@@ -1,0 +1,293 @@
+version: 2
+
+models:
+  - name: dim_sample
+    description: >
+      One row per sample seen in expression or clinical data. Barcode parts come from the 16-char
+      TCGA sample barcode (no plate/center: Xena averages aliquots, domain doc section 11).
+      `is_representative` marks the one tumor and the one normal sample kept per participant (BR-03);
+      every other sample carries an `exclusion_reason` (BR-05).
+    columns:
+      - name: sample_id
+        data_type: varchar
+        config: {meta: {classification: direct_identifier, mask: pseudonym_sample}}
+        data_tests: [unique, not_null]
+      - name: participant_id
+        data_type: varchar
+        config: {meta: {classification: direct_identifier, mask: pseudonym_participant}}
+      - name: project_id
+        description: One of the 33 TCGA projects in var('tcga_projects') (DQ-04).
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: "{{ var('tcga_projects') }}"
+      - name: tss
+        description: Tissue source site (barcode field 2), the batch variable available in Xena data (BR-10).
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+      - name: sample_type_code
+        description: 01-09 tumor, 10-19 normal (TCGA convention, BR-01).
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: vial
+        data_type: varchar
+        config: {meta: {classification: technical}}
+      - name: is_tumor
+        data_type: boolean
+        config: {meta: {classification: technical}}
+      - name: is_normal
+        data_type: boolean
+        config: {meta: {classification: technical}}
+      - name: has_expression
+        data_type: boolean
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+      - name: has_clinical
+        data_type: boolean
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+      - name: exclusion_reason
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [unparseable_barcode, no_expression, not_tumor_or_normal, lower_priority_sample_of_participant]
+      - name: is_representative
+        data_type: boolean
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+
+  - name: dim_gene
+    description: >
+      GENCODE v36 genes without version, one row per Ensembl gene. `_PAR_Y` twins are dropped (always 0,
+      domain doc section 11 #12). Symbols shared by several Ensembl ids are kept and flagged (BR-06).
+    columns:
+      - name: ensembl_id
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: ensembl_version
+        data_type: integer
+        data_tests: [not_null]
+      - name: ensembl_id_versioned
+        description: The id as Bronze carries it (join key to bronze.expression_long.gene_id).
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: hgnc_symbol
+        data_type: varchar
+      - name: hgnc_id
+        data_type: varchar
+      - name: gene_type
+        data_type: varchar
+        data_tests: [not_null]
+      - name: is_protein_coding
+        data_type: boolean
+        data_tests: [not_null]
+      - name: is_ambiguous_symbol
+        description: True when another Ensembl gene has the same HGNC symbol.
+        data_type: boolean
+        data_tests: [not_null]
+
+  - name: expression_long
+    description: >
+      Protein-coding expression of every sample with a parseable barcode, gene id without version.
+      Incremental per project: a project is rebuilt when its Bronze ingest_id changes.
+    config:
+      materialized: incremental
+      incremental_strategy: delete+insert
+      unique_key: project_id
+      on_schema_change: fail
+      properties:
+        partitioning: "ARRAY['project_id']"
+        # written sorted inside each file: Parquet min/max then prune gene lookups, and the values of
+        # one gene across samples sit together (better compression than the join's arbitrary order)
+        sorted_by: "ARRAY['gene_id', 'sample_id']"
+    columns:
+      - name: sample_id
+        data_type: varchar
+        config: {meta: {classification: direct_identifier, mask: pseudonym_sample}}
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sample')
+                field: sample_id
+      - name: gene_id
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_gene')
+                field: ensembl_id
+      - name: value
+        data_type: double
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+      - name: project_id
+        description: One of the 33 TCGA projects in var('tcga_projects') (DQ-04).
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: "{{ var('tcga_projects') }}"
+      - name: ingest_id
+        description: Bronze load this row came from (lineage back to audit.ingest_audit and the landed file).
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+      - name: source_release
+        description: Source release of the Bronze load (manifest dataset_version, e.g. gdc-dr40).
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+
+  - name: clinical
+    description: >
+      One row per sample with clinical data, the fields used downstream, typed and with the source's
+      "not reported" / "unknown" spellings turned into NULL. Sensitive columns (age, survival days,
+      participant_id) get masks in Trino (Task 11).
+    columns:
+      - name: sample_id
+        data_type: varchar
+        config: {meta: {classification: direct_identifier, mask: pseudonym_sample}}
+        data_tests: [unique, not_null]
+      - name: participant_id
+        data_type: varchar
+        config: {meta: {classification: direct_identifier, mask: pseudonym_participant}}
+        data_tests: [not_null]
+      - name: project_id
+        description: One of the 33 TCGA projects in var('tcga_projects') (DQ-04).
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: "{{ var('tcga_projects') }}"
+      - name: sample_type_name
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: gender
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+      - name: race
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+      - name: ethnicity
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+      - name: vital_status
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: age_at_diagnosis_years
+        data_type: double
+        config: {meta: {classification: quasi_identifier, mask: decade_floor}}
+      - name: age_at_index
+        data_type: integer
+        config: {meta: {classification: quasi_identifier, mask: decade_int}}
+      - name: year_of_diagnosis
+        description: Calendar year of diagnosis (1978-2013); the "era" batch proxy of Task 10 (no sequencing date in Xena).
+        data_type: integer
+        config: {meta: {classification: quasi_identifier, mask: five_year_bin}}
+      - name: days_to_death
+        data_type: double
+        config: {meta: {classification: sensitive_outcome}}
+      - name: days_to_last_follow_up
+        data_type: double
+        config: {meta: {classification: sensitive_outcome}}
+      - name: primary_diagnosis
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: disease_type
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: primary_site
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: tissue_or_organ_of_origin
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: tumor_stage
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: stage_system
+        description: Which staging field tumor_stage came from (AJCC pathologic, AJCC clinical, FIGO, ...).
+        data_type: varchar
+        config: {meta: {classification: clinical_attribute}}
+      - name: ingest_id
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+      - name: source_release
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+
+unit_tests:
+  - name: dim_sample_picks_one_representative_per_participant_by_br03_priority
+    description: >
+      01 beats 06 for the same participant; vial A beats B; tumor and normal each keep one;
+      clinical-only samples, unparseable ids and non tumor/normal codes are excluded with a reason.
+    model: dim_sample
+    given:
+      - input: source('bronze', 'expression_long')
+        rows:
+          - {project_id: TCGA-SKCM, sample_barcode: TCGA-AA-0001-06A}
+          - {project_id: TCGA-SKCM, sample_barcode: TCGA-AA-0001-01A}
+          - {project_id: TCGA-SKCM, sample_barcode: TCGA-AA-0001-11A}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01B}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0003}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0004-20A}
+      - input: source('bronze', 'clinical_long')
+        rows:
+          - {project_id: TCGA-SKCM, sample_barcode: TCGA-AA-0001-01A}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0005-01A}
+    expect:
+      rows:
+        - {sample_id: TCGA-AA-0001-01A, participant_id: TCGA-AA-0001, tss: AA, sample_type_code: "01", vial: A, is_tumor: true, is_normal: false, has_expression: true, has_clinical: true, exclusion_reason: null, is_representative: true}
+        - {sample_id: TCGA-AA-0001-06A, participant_id: TCGA-AA-0001, tss: AA, sample_type_code: "06", vial: A, is_tumor: true, is_normal: false, has_expression: true, has_clinical: false, exclusion_reason: lower_priority_sample_of_participant, is_representative: false}
+        - {sample_id: TCGA-AA-0001-11A, participant_id: TCGA-AA-0001, tss: AA, sample_type_code: "11", vial: A, is_tumor: false, is_normal: true, has_expression: true, has_clinical: false, exclusion_reason: null, is_representative: true}
+        - {sample_id: TCGA-BB-0002-01A, participant_id: TCGA-BB-0002, tss: BB, sample_type_code: "01", vial: A, is_tumor: true, is_normal: false, has_expression: true, has_clinical: false, exclusion_reason: null, is_representative: true}
+        - {sample_id: TCGA-BB-0002-01B, participant_id: TCGA-BB-0002, tss: BB, sample_type_code: "01", vial: B, is_tumor: true, is_normal: false, has_expression: true, has_clinical: false, exclusion_reason: lower_priority_sample_of_participant, is_representative: false}
+        - {sample_id: TCGA-BB-0003, participant_id: null, tss: null, sample_type_code: null, vial: null, is_tumor: null, is_normal: null, has_expression: true, has_clinical: false, exclusion_reason: unparseable_barcode, is_representative: false}
+        - {sample_id: TCGA-BB-0004-20A, participant_id: TCGA-BB-0004, tss: BB, sample_type_code: "20", vial: A, is_tumor: false, is_normal: false, has_expression: true, has_clinical: false, exclusion_reason: not_tumor_or_normal, is_representative: false}
+        - {sample_id: TCGA-BB-0005-01A, participant_id: TCGA-BB-0005, tss: BB, sample_type_code: "01", vial: A, is_tumor: true, is_normal: false, has_expression: false, has_clinical: true, exclusion_reason: no_expression, is_representative: false}
+
+  - name: dim_gene_strips_versions_drops_par_y_and_flags_shared_symbols
+    model: dim_gene
+    given:
+      - input: source('bronze', 'ref_gene_annotation')
+        rows:
+          - {ensembl_id_versioned: ENSG00000002586.20, hgnc_symbol: CD99, gene_type: protein_coding, hgnc_id: "HGNC:7082"}
+          - {ensembl_id_versioned: ENSG00000002586.20_PAR_Y, hgnc_symbol: CD99, gene_type: protein_coding, hgnc_id: "HGNC:7082"}
+          - {ensembl_id_versioned: ENSG00000111111.3, hgnc_symbol: SHARED, gene_type: protein_coding, hgnc_id: null}
+          - {ensembl_id_versioned: ENSG00000222222.1, hgnc_symbol: SHARED, gene_type: lncRNA, hgnc_id: null}
+    expect:
+      rows:
+        - {ensembl_id: ENSG00000002586, ensembl_version: 20, ensembl_id_versioned: ENSG00000002586.20, hgnc_symbol: CD99, hgnc_id: "HGNC:7082", gene_type: protein_coding, is_protein_coding: true, is_ambiguous_symbol: false}
+        - {ensembl_id: ENSG00000111111, ensembl_version: 3, ensembl_id_versioned: ENSG00000111111.3, hgnc_symbol: SHARED, hgnc_id: null, gene_type: protein_coding, is_protein_coding: true, is_ambiguous_symbol: true}
+        - {ensembl_id: ENSG00000222222, ensembl_version: 1, ensembl_id_versioned: ENSG00000222222.1, hgnc_symbol: SHARED, hgnc_id: null, gene_type: lncRNA, is_protein_coding: false, is_ambiguous_symbol: true}
+
+  - name: clinical_types_values_and_nulls_unknowns
+    model: clinical
+    given:
+      - input: source('bronze', 'clinical_long')
+        rows:
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A, field: gender.demographic, value: female, ingest_id: i1, source_release: gdc-dr41}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A, field: race.demographic, value: not reported, ingest_id: i1}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A, field: age_at_index.demographic, value: "61.0", ingest_id: i1}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A, field: year_of_diagnosis.diagnoses, value: "2009.0", ingest_id: i1}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A, field: days_to_death.demographic, value: "--", ingest_id: i1}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A, field: figo_stage.diagnoses, value: Stage IIB, ingest_id: i1}
+          - {project_id: TCGA-BRCA, sample_barcode: TCGA-BB-0002-01A, field: ajcc_pathologic_stage.diagnoses, value: Stage II, ingest_id: i1}
+    expect:
+      rows:
+        - {sample_id: TCGA-BB-0002-01A, participant_id: TCGA-BB-0002, project_id: TCGA-BRCA, gender: female, race: null, age_at_index: 61, year_of_diagnosis: 2009, days_to_death: null, tumor_stage: Stage II, stage_system: ajcc_pathologic, ingest_id: i1, source_release: gdc-dr41}

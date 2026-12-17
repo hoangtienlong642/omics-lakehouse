@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: mart_qc_sample
+    description: >
+      One row per sample: expression summary over protein-coding genes and a QC status (DQ-08, BR-04).
+      `low_median_outlier` = robust z of the sample median < -3.5 within its project (median/MAD).
+      Flags only: removing samples is a cohort decision taken downstream. Built a few projects per run
+      (per-sample medians of all 33 projects in one query exceed the Trino worker's memory).
+    config:
+      materialized: incremental
+      incremental_strategy: delete+insert
+      unique_key: project_id
+      on_schema_change: fail
+    columns:
+      - name: sample_id
+        data_type: varchar
+        config: {meta: {classification: direct_identifier, mask: pseudonym_sample}}
+        data_tests: [unique, not_null]
+      - name: project_id
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: "{{ var('tcga_projects') }}"
+      - name: is_tumor
+        data_type: boolean
+        config: {meta: {classification: technical}}
+      - name: is_representative
+        data_type: boolean
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+      - name: exclusion_reason
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [unparseable_barcode, no_expression, not_tumor_or_normal, lower_priority_sample_of_participant]
+      - name: qc_status
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ok, low_median_outlier, constant_values, no_expression]
+      - name: n_genes
+        data_type: bigint
+        config: {meta: {classification: technical}}
+      - name: median_expr
+        data_type: double
+        config: {meta: {classification: technical}}
+      - name: mean_expr
+        data_type: double
+        config: {meta: {classification: technical}}
+      - name: sd_expr
+        data_type: double
+        config: {meta: {classification: technical}}
+      - name: zero_fraction
+        data_type: double
+        config: {meta: {classification: technical}}
+      - name: robust_z
+        data_type: double
+        config: {meta: {classification: technical}}
+      - name: ingest_id
+        description: Bronze expression load the numbers come from.
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests: [not_null]
+
+unit_tests:
+  - name: mart_qc_sample_flags_low_median_and_constant_samples
+    description: >
+      Six ordinary samples, one whose median is far below the project's, one with all values equal,
+      one sample without expression. Uses a project id the real mart never contains.
+    model: mart_qc_sample
+    given:
+      - input: ref('expression_long')
+        rows:
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 1.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 2.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 3.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S2, value: 1.1, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S2, value: 2.1, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S2, value: 3.1, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S3, value: 0.9, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S3, value: 1.9, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S3, value: 2.9, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S4, value: 1.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S4, value: 2.05, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S4, value: 3.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S5, value: 1.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S5, value: 1.95, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S5, value: 3.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S6, value: 0.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S6, value: 0.1, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S6, value: 1.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S7, value: 2.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S7, value: 2.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S7, value: 2.0, ingest_id: i1}
+      - input: ref('dim_sample')
+        rows:
+          - {sample_id: S1, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S2, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S3, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S4, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S5, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S6, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S7, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S8, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: false, is_representative: false, exclusion_reason: no_expression}
+    expect:
+      rows:
+        - {sample_id: S1, qc_status: ok, n_genes: 3}
+        - {sample_id: S2, qc_status: ok, n_genes: 3}
+        - {sample_id: S3, qc_status: ok, n_genes: 3}
+        - {sample_id: S4, qc_status: ok, n_genes: 3}
+        - {sample_id: S5, qc_status: ok, n_genes: 3}
+        - {sample_id: S6, qc_status: low_median_outlier, n_genes: 3}
+        - {sample_id: S7, qc_status: constant_values, n_genes: 3}
+        - {sample_id: S8, qc_status: no_expression, n_genes: null}
+
+  - name: mart_qc_sample_median_is_exact_for_an_even_number_of_genes
+    description: Exact (not approximate) median, so QC flags do not move between rebuilds.
+    model: mart_qc_sample
+    given:
+      - input: ref('expression_long')
+        rows:
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 1.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 4.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 2.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 3.0, ingest_id: i1}
+      - input: ref('dim_sample')
+        rows:
+          - {sample_id: S1, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+    expect:
+      rows:
+        - {sample_id: S1, median_expr: 2.5, n_genes: 4}
+
+  - name: mart_qc_sample_rebuilds_only_the_projects_passed_by_the_transform_dag
+    description: "--vars {projects: [...]} (one mapped task per project) limits the batch to those projects."
+    model: mart_qc_sample
+    overrides:
+      vars:
+        projects: [TCGA-ZZZZ]
+    given:
+      - input: ref('expression_long')
+        rows:
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 1.0, ingest_id: i1}
+          - {project_id: TCGA-ZZZZ, sample_id: S1, value: 2.0, ingest_id: i1}
+          - {project_id: TCGA-YYYY, sample_id: S2, value: 1.0, ingest_id: i2}
+          - {project_id: TCGA-YYYY, sample_id: S2, value: 3.0, ingest_id: i2}
+      - input: ref('dim_sample')
+        rows:
+          - {sample_id: S1, project_id: TCGA-ZZZZ, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+          - {sample_id: S2, project_id: TCGA-YYYY, is_tumor: true, has_expression: true, is_representative: true, exclusion_reason: null}
+    expect:
+      rows:
+        - {sample_id: S1, project_id: TCGA-ZZZZ}

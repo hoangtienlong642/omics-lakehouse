@@ -12,3 +12,11 @@ up: env trino-secrets
 
 down:
 	docker compose down
+.PHONY: bootstrap-ml ml-inputs
+bootstrap-ml:
+	$(TOOLS) python -m infra.polaris.ensure_catalog
+	$(TOOLS) python -m security.polaris_bootstrap
+
+ml-inputs:
+	$(TOOLS) bash scripts/build_batched.sh silver
+	$(TOOLS) bash scripts/build_batched.sh gold_core

@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: iceberg
+    schema: bronze
+    description: Raw layer written by the Spark loaders (ingestion/), one partition per project.
+    tables:
+      - name: expression_long
+        description: One row per (project, sample, gene) with the value exactly as Xena published it.
+      - name: clinical_long
+        description: One row per non-empty clinical cell (project, sample, field, value as text).
+      - name: ref_gene_annotation
+        description: GENCODE v36 gene rows, ids as published (versioned, `_PAR_Y` twins included).
+
+  - name: audit
+    database: iceberg
+    schema: audit
+    tables:
+      - name: source_release_check
+        description: Newest hub version per manifest file (ingestion/release_check.py).
+      - name: ingest_audit
+        description: One row per load / gate attempt (ingestion/audit.py); the current Bronze load of a project is its newest 'loaded' expression row.

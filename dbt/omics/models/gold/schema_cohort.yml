@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: ml_cohort
+    description: >
+      The ML cohort, defined once (Task 12): every representative tumor sample (BR-01, BR-03) with its
+      batch variables, and whether it is used. Samples flagged by QC (gold.mart_qc_sample, DQ-08) are
+      excluded with a reason (user decision 2026-11-29: drop the low-median outliers). The modeling
+      matrix, the batch analysis and the dashboards all read this table.
+    columns:
+      - {name: sample_id, data_type: varchar, data_tests: [unique, not_null],
+         config: {meta: {classification: direct_identifier, mask: pseudonym_sample}}}
+      - {name: participant_id, data_type: varchar, data_tests: [not_null],
+         config: {meta: {classification: direct_identifier, mask: pseudonym_participant}}}
+      - name: project_id
+        data_type: varchar
+        config: {meta: {classification: quasi_identifier, mask: keep}}
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: "{{ var('tcga_projects') }}"
+      - {name: tss, data_type: varchar, data_tests: [not_null], config: {meta: {classification: quasi_identifier, mask: keep}}}
+      - {name: sample_type_code, data_type: varchar, data_tests: [not_null], config: {meta: {classification: clinical_attribute}}}
+      - {name: vial, data_type: varchar, config: {meta: {classification: technical}}}
+      - {name: year_of_diagnosis, data_type: integer, config: {meta: {classification: quasi_identifier, mask: five_year_bin}}}
+      - {name: diagnosis_era, data_type: varchar, config: {meta: {classification: quasi_identifier, mask: keep}}}
+      - {name: qc_status, data_type: varchar, data_tests: [not_null], config: {meta: {classification: technical}}}
+      - {name: in_cohort, data_type: boolean, data_tests: [not_null], config: {meta: {classification: technical}}}
+      - name: cohort_exclusion_reason
+        data_type: varchar
+        config: {meta: {classification: technical}}
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [qc_low_median_outlier, qc_constant_values]
+
+unit_tests:
+  - name: ml_cohort_keeps_representative_tumors_and_drops_qc_flags_with_a_reason
+    model: ml_cohort
+    given:
+      - input: ref('dim_sample')
+        rows:
+          - {sample_id: S1, participant_id: P1, project_id: TCGA-BRCA, tss: AA, sample_type_code: "01", vial: A, is_tumor: true, is_representative: true}
+          - {sample_id: S2, participant_id: P2, project_id: TCGA-BRCA, tss: AA, sample_type_code: "01", vial: A, is_tumor: true, is_representative: true}
+          - {sample_id: S3, participant_id: P3, project_id: TCGA-BRCA, tss: AA, sample_type_code: "01", vial: A, is_tumor: true, is_representative: true}
+          - {sample_id: S4, participant_id: P3, project_id: TCGA-BRCA, tss: AA, sample_type_code: "11", vial: A, is_tumor: false, is_representative: true}
+          - {sample_id: S5, participant_id: P4, project_id: TCGA-BRCA, tss: AA, sample_type_code: "06", vial: A, is_tumor: true, is_representative: false}
+      - input: ref('mart_qc_sample')
+        rows:
+          - {sample_id: S1, qc_status: ok}
+          - {sample_id: S2, qc_status: low_median_outlier}
+          - {sample_id: S3, qc_status: constant_values}
+          - {sample_id: S4, qc_status: ok}
+          - {sample_id: S5, qc_status: ok}
+      - input: ref('clinical')
+        rows:
+          - {sample_id: S1, year_of_diagnosis: 2009}
+    expect:
+      rows:
+        - {sample_id: S1, in_cohort: true, cohort_exclusion_reason: null, diagnosis_era: "2005-2009"}
+        - {sample_id: S2, in_cohort: false, cohort_exclusion_reason: qc_low_median_outlier, diagnosis_era: null}
+        - {sample_id: S3, in_cohort: false, cohort_exclusion_reason: qc_constant_values, diagnosis_era: null}
