@@ -149,5 +149,19 @@ columns:
   description: null
   python_date_format: null
   extra: null
+- column_name: sample_type_note_vi
+  verbose_name: Thành phần
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: CASE sample_type_code WHEN '01' THEN 'nhiều loại ung thư' WHEN '02' THEN 'rất ít mẫu' WHEN '03' THEN 'toàn LAML'
+    WHEN '05' THEN 'ít mẫu' WHEN '06' THEN 'toàn SKCM' WHEN '07' THEN 'ít mẫu' WHEN '11' THEN 'nhiều loại ung thư' ELSE CAST(sample_type_code
+    AS varchar) END || ' · n=' || CAST(n AS varchar)
+  description: null
+  python_date_format: null
+  extra: null
 version: 1.0.0
 database_uuid: f94b4ed3-0ff8-5b4b-94c9-015bbd69fcd6

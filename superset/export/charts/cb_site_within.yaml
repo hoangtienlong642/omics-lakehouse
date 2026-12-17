@@ -28,7 +28,7 @@ params:
     comparator: null
     filterOptionName: f_cfadca0b
   row_limit: 1000
-  x_axis: scope
+  x_axis: scope_short
   groupby: []
   metrics:
   - expressionType: SQL
@@ -44,18 +44,18 @@ params:
   y_axis_format: SMART_NUMBER
   x_axis_title_margin: 30
   xAxisLabelRotation: 45
-query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["scope"], "metrics": [{"expressionType":
-  "SQL", "sqlExpression": "MAX(r2_excess)", "label": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "optionName":
-  "metric_1f2671b7", "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression": "MAX(r2_excess)",
-  "label": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "optionName": "metric_1f2671b7", "hasCustomLabel": true},
-  false]], "row_limit": 1000, "extras": {"where": "(scope <> ''all'') AND (variable = ''tss'') AND (component = 1)", "having":
-  ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {},
-  "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "echarts_timeseries_bar", "adhoc_filters":
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["scope_short"], "metrics":
+  [{"expressionType": "SQL", "sqlExpression": "MAX(r2_excess)", "label": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean",
+  "optionName": "metric_1f2671b7", "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression":
+  "MAX(r2_excess)", "label": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "optionName": "metric_1f2671b7", "hasCustomLabel":
+  true}, false]], "row_limit": 1000, "extras": {"where": "(scope <> ''all'') AND (variable = ''tss'') AND (component = 1)",
+  "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params":
+  {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "echarts_timeseries_bar", "adhoc_filters":
   [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "scope <> ''all''", "subject": null, "operator": null, "comparator":
   null, "filterOptionName": "f_9f42330f"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "variable = ''tss''",
   "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_21bb8b6a"}, {"expressionType": "SQL", "clause":
   "WHERE", "sqlExpression": "component = 1", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_cfadca0b"}],
-  "row_limit": 1000, "x_axis": "scope", "groupby": [], "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(r2_excess)",
+  "row_limit": 1000, "x_axis": "scope_short", "groupby": [], "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(r2_excess)",
   "label": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "optionName": "metric_1f2671b7", "hasCustomLabel": true}],
   "orientation": "vertical", "x_axis_sort": "R\u00b2 v\u01b0\u1ee3t m\u1ee9c ng\u1eabu nhi\u00ean", "x_axis_sort_asc": false,
   "show_legend": true, "rich_tooltip": true, "y_axis_format": "SMART_NUMBER", "x_axis_title_margin": 30, "xAxisLabelRotation":

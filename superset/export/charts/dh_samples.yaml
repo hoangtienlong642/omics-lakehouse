@@ -7,7 +7,7 @@ params:
   viz_type: echarts_timeseries_bar
   adhoc_filters: []
   row_limit: 1000
-  x_axis: project_id
+  x_axis: project_short
   groupby: []
   metrics:
   - expressionType: SQL
@@ -33,7 +33,7 @@ params:
   y_axis_format: SMART_NUMBER
   x_axis_title_margin: 30
   xAxisLabelRotation: 45
-query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_id"], "metrics":
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_short"], "metrics":
   [{"expressionType": "SQL", "sqlExpression": "SUM(n_samples_raw)", "label": "C\u00f3 trong ngu\u1ed3n", "optionName": "metric_f764a2d7",
   "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression": "SUM(n_with_expression)", "label": "C\u00f3 d\u1eef
   li\u1ec7u gene", "optionName": "metric_8f89e022", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression": "SUM(n_ml_cohort)",
@@ -42,7 +42,7 @@ query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "quer
   "metric_f764a2d7", "hasCustomLabel": true}, false]], "row_limit": 1000, "extras": {"where": "", "having": ""}, "time_range":
   "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data":
   {}, "applied_time_extras": {}}], "form_data": {"viz_type": "echarts_timeseries_bar", "adhoc_filters": [], "row_limit": 1000,
-  "x_axis": "project_id", "groupby": [], "metrics": [{"expressionType": "SQL", "sqlExpression": "SUM(n_samples_raw)", "label":
+  "x_axis": "project_short", "groupby": [], "metrics": [{"expressionType": "SQL", "sqlExpression": "SUM(n_samples_raw)", "label":
   "C\u00f3 trong ngu\u1ed3n", "optionName": "metric_f764a2d7", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression":
   "SUM(n_with_expression)", "label": "C\u00f3 d\u1eef li\u1ec7u gene", "optionName": "metric_8f89e022", "hasCustomLabel":
   true}, {"expressionType": "SQL", "sqlExpression": "SUM(n_ml_cohort)", "label": "D\u00f9ng \u0111\u1ec3 hu\u1ea5n luy\u1ec7n",

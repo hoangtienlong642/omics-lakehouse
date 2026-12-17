@@ -30,14 +30,14 @@ params:
   row_limit: 1000
   query_mode: raw
   all_columns:
-  - project_id
+  - project_short
   - rank
   - hgnc_symbol
   - importance
   - marker_for_project_vi
   order_by_cols: []
   server_pagination: false
-query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_id", "rank",
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_short", "rank",
   "hgnc_symbol", "importance", "marker_for_project_vi"], "metrics": [], "filters": [], "orderby": [], "row_limit": 1000, "extras":
   {"where": "(is_latest) AND (run_name = ''logreg-anova_l1-patient-s42'') AND (rank <= 5)", "having": ""}, "time_range": "No
   filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data": {},
@@ -46,7 +46,7 @@ query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "quer
   {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "run_name = ''logreg-anova_l1-patient-s42''", "subject": null,
   "operator": null, "comparator": null, "filterOptionName": "f_986276ff"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression":
   "rank <= 5", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_f3b4e3cf"}], "row_limit": 1000,
-  "query_mode": "raw", "all_columns": ["project_id", "rank", "hgnc_symbol", "importance", "marker_for_project_vi"], "order_by_cols":
+  "query_mode": "raw", "all_columns": ["project_short", "rank", "hgnc_symbol", "importance", "marker_for_project_vi"], "order_by_cols":
   [], "server_pagination": false}, "result_format": "json", "result_type": "full"}'
 cache_timeout: null
 uuid: e535200f-817c-5667-9526-983bb18f4b80

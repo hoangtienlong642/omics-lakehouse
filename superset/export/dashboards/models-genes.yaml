@@ -84,7 +84,6 @@ position:
     id: ROW-2
     children:
     - CHART-mg_split
-    - CHART-mg_sample_type
     parents:
     - ROOT_ID
     - GRID_ID
@@ -99,25 +98,11 @@ position:
     - GRID_ID
     - ROW-2
     meta:
-      width: 6
+      width: 12
       height: 55
       chartId: 0
       uuid: 0d6ccb04-e9b3-5983-acdd-5df60e66d081
       sliceName: Chia theo bệnh nhân so với leave-TSS-out (loại có từ 2 nơi lấy mẫu)
-  CHART-mg_sample_type:
-    type: CHART
-    id: CHART-mg_sample_type
-    children: []
-    parents:
-    - ROOT_ID
-    - GRID_ID
-    - ROW-2
-    meta:
-      width: 6
-      height: 55
-      chartId: 0
-      uuid: 2a9c380d-27d4-5d10-b999-2c8b304eebef
-      sliceName: Độ đúng theo loại mẫu (logreg + ANOVA-L1)
   ROW-3:
     type: ROW
     id: ROW-3
@@ -142,7 +127,7 @@ position:
       height: 80
       chartId: 0
       uuid: 2f41a213-a46d-559f-834e-2463e5e59269
-      sliceName: Loại nào bị nhầm thành loại nào (logreg + ANOVA-L1)
+      sliceName: Thống kê số mẫu phân loại nhầm (Cột - giá trị mô hình dự đoán, Hàng - giá trị thật của mẫu)
   CHART-mg_f1:
     type: CHART
     id: CHART-mg_f1
