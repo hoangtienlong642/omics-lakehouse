@@ -23,27 +23,28 @@ params:
   row_limit: 1000
   query_mode: raw
   all_columns:
-  - project_id
+  - project_short
   - trust_level
   - certainty
   - recall
   - precision
   - support
-  - top_confused_with
+  - top_confused_with_short
   - recommendation
   order_by_cols:
   - '["recall", true]'
   server_pagination: false
-query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_id", "trust_level",
-  "certainty", "recall", "precision", "support", "top_confused_with", "recommendation"], "metrics": [], "filters": [], "orderby":
-  [], "row_limit": 1000, "extras": {"where": "(is_latest) AND (run_name = ''logreg-anova_l1-patient-s42'')", "having": ""},
-  "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data":
-  {}, "applied_time_extras": {}}], "form_data": {"viz_type": "table", "adhoc_filters": [{"expressionType": "SQL", "clause":
-  "WHERE", "sqlExpression": "is_latest", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_8d958e99"},
-  {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "run_name = ''logreg-anova_l1-patient-s42''", "subject": null,
-  "operator": null, "comparator": null, "filterOptionName": "f_06c25dc0"}], "row_limit": 1000, "query_mode": "raw", "all_columns":
-  ["project_id", "trust_level", "certainty", "recall", "precision", "support", "top_confused_with", "recommendation"], "order_by_cols":
-  ["[\"recall\", true]"], "server_pagination": false}, "result_format": "json", "result_type": "full"}'
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_short", "trust_level",
+  "certainty", "recall", "precision", "support", "top_confused_with_short", "recommendation"], "metrics": [], "filters": [],
+  "orderby": [], "row_limit": 1000, "extras": {"where": "(is_latest) AND (run_name = ''logreg-anova_l1-patient-s42'')", "having":
+  ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {},
+  "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "table", "adhoc_filters": [{"expressionType":
+  "SQL", "clause": "WHERE", "sqlExpression": "is_latest", "subject": null, "operator": null, "comparator": null, "filterOptionName":
+  "f_8d958e99"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "run_name = ''logreg-anova_l1-patient-s42''",
+  "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_06c25dc0"}], "row_limit": 1000, "query_mode":
+  "raw", "all_columns": ["project_short", "trust_level", "certainty", "recall", "precision", "support", "top_confused_with_short",
+  "recommendation"], "order_by_cols": ["[\"recall\", true]"], "server_pagination": false}, "result_format": "json", "result_type":
+  "full"}'
 cache_timeout: null
 uuid: 1d60bbbd-5cc0-5b7e-b7a3-e2c9edd549b8
 version: 1.0.0

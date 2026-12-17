@@ -15,7 +15,7 @@ params:
     filterOptionName: f_b6f4989f
   row_limit: 20000
   entity: sample_id
-  series: project_id
+  series: project_short
   x:
     expressionType: SQL
     sqlExpression: MAX(pc1)
@@ -39,7 +39,7 @@ params:
   show_legend: true
   x_axis_label: Thành phần chính 1
   y_axis_label: Thành phần chính 2
-query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["sample_id", "project_id"],
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["sample_id", "project_short"],
   "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(pc1)", "label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 1", "optionName":
   "metric_88bff5b6", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression": "MAX(pc2)", "label": "Th\u00e0nh
   ph\u1ea7n ch\u00ednh 2", "optionName": "metric_706fd12a", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression":
@@ -49,7 +49,7 @@ query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "quer
   "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data":
   {}, "applied_time_extras": {}}], "form_data": {"viz_type": "bubble_v2", "adhoc_filters": [{"expressionType": "SQL", "clause":
   "WHERE", "sqlExpression": "stage = ''raw''", "subject": null, "operator": null, "comparator": null, "filterOptionName":
-  "f_b6f4989f"}], "row_limit": 20000, "entity": "sample_id", "series": "project_id", "x": {"expressionType": "SQL", "sqlExpression":
+  "f_b6f4989f"}], "row_limit": 20000, "entity": "sample_id", "series": "project_short", "x": {"expressionType": "SQL", "sqlExpression":
   "MAX(pc1)", "label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 1", "optionName": "metric_88bff5b6", "hasCustomLabel": true}, "y":
   {"expressionType": "SQL", "sqlExpression": "MAX(pc2)", "label": "Th\u00e0nh ph\u1ea7n ch\u00ednh 2", "optionName": "metric_706fd12a",
   "hasCustomLabel": true}, "size": {"expressionType": "SQL", "sqlExpression": "COUNT(*)", "label": "S\u1ed1 m\u1eabu", "optionName":

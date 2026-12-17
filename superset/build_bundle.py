@@ -30,16 +30,19 @@ CANCER_TYPE_FILTER = {"data-health": "mart_cohort_overview", "cohort-batch": "ma
                       "decision-support": "mart_decision_class_trust"}   # dataset the filter lists its values from
 CERTIFIED_BY = "Nhóm nền tảng dữ liệu (dbt Gold, đã kiểm thử)"
 
+PROJECT_SHORT = "project_short"
+PROJECT_TEXT = ("scope", "strongest_for_project", "top_confused_with")   # text columns that hold project ids
+
 DATASETS = {   # table -> what it answers (certification details, shown in the UI)
     "mart_cancer_type": "Danh mục: mã project TCGA và tên loại ung thư tiếng Việt (chưa được chuyên gia y khoa rà)",
     "mart_data_health": "BQ-02: lần nạp Bronze hiện hành theo project và loại dữ liệu, kèm kết quả cổng chất lượng",
     "mart_cohort_overview": "BQ-01: số mẫu vào, số mẫu giữ, lý do loại, theo loại ung thư",
     "mart_batch_effect": "BQ-03: toạ độ PCA của tập mẫu huấn luyện và các biến để tô màu",
     "mart_batch_confounding": "BQ-04: Cramér's V (đã hiệu chỉnh) giữa từng biến batch và loại ung thư",
+    "mart_model_confusion": "BQ-10: loại ung thư nào bị nhầm thành loại nào",
     "mart_pc_association": "BQ-03: phần biến thiên của mỗi thành phần chính do từng biến giải thích",
     "mart_model_metrics": "BQ-09/BQ-11: mỗi lần chạy mô hình một dòng, so với baseline và leave-TSS-out",
     "mart_model_class_metrics": "BQ-09: precision, recall, F1 theo loại ung thư và lần chạy",
-    "mart_model_confusion": "BQ-10: loại ung thư nào bị nhầm thành loại nào",
     "mart_model_by_sample_type": "Độ đúng theo loại mẫu",
     "mart_feature_stability": "BQ-07: mỗi gene được chọn bao nhiêu lần qua các fold",
     "mart_feature_importance": "BQ-06/BQ-08: gene quyết định từng loại, có đánh dấu marker đã biết",
@@ -60,7 +63,7 @@ LABELS = {
     "macro_f1": "F1 trung bình các loại", "roc_auc_ovr": "ROC-AUC", "lift_over_baseline": "Hơn baseline",
     "balanced_accuracy_multi_site": "Cân bằng (loại có từ 2 nơi lấy mẫu)",
     "drop_under_leave_tss_out_multi_site": "Mức sụt khi giấu nơi lấy mẫu", "stability_jaccard": "Độ ổn định gene",
-    "created_at": "Chạy lúc", "predicted_project": "Máy dự đoán", "true_project": "Loại thật",
+    "created_at": "Chạy lúc", "predicted_project": "Mô hình đoán", "true_project": "Loại thật",
     "n_markers": "Số marker đã biết", "n_found": "Số marker tìm thấy", "markers_found": "Marker tìm thấy",
     "best_rank": "Hạng cao nhất", "hgnc_symbol": "Gene", "rank": "Hạng", "importance": "Mức đóng góp",
     "threshold_label": "Ngưỡng tin cậy", "n_auto": "Số mẫu tự nhận", "errors_auto": "Lỗi lọt qua",
@@ -85,6 +88,9 @@ def _yes_no(column: str) -> str:
 
 SAMPLE_TYPES = {"01": "01 - u nguyên phát", "02": "02 - u tái phát", "03": "03 - ung thư máu", "05": "05 - u nguyên phát mới",
                 "06": "06 - di căn", "07": "07 - di căn thêm", "11": "11 - mô lành"}
+# what each sample type is made of in TCGA (checked on gold.ml_cohort); 03 is all LAML, 06 is all SKCM
+SAMPLE_TYPE_MIX = {"01": "nhiều loại ung thư", "02": "rất ít mẫu", "03": "toàn LAML", "05": "ít mẫu", "06": "toàn SKCM",
+                   "07": "ít mẫu", "11": "nhiều loại ung thư"}
 VARIABLES = {"project_id": "Loại ung thư", "tss": "Nơi lấy mẫu", "sample_type_code": "Loại mẫu",
              "diagnosis_era": "Thời kỳ chẩn đoán"}
 
@@ -95,11 +101,19 @@ CALCULATED = {
                                                          "annotation": "Chú giải gene"})),
         ("gate_vi", "Cổng chất lượng", _case("last_gate_status", {"gate_passed": "Đạt", "gate_failed": "Không đạt"}))],
     "mart_batch_effect": [("sample_type_vi", "Loại mẫu", _case("sample_type_code", SAMPLE_TYPES))],
-    "mart_model_by_sample_type": [("sample_type_vi", "Loại mẫu", _case("sample_type_code", SAMPLE_TYPES))],
+    # the bar label stays short; sample count and cancer-type mix go in a second column used as the series,
+    # so they show in the tooltip instead of the axis
+    "mart_model_by_sample_type": [
+        ("sample_type_vi", "Loại mẫu", _case("sample_type_code", SAMPLE_TYPES)),
+        ("sample_type_note_vi", "Thành phần",
+         _case("sample_type_code", SAMPLE_TYPE_MIX) + " || ' · n=' || CAST(n AS varchar)")],
     "mart_batch_confounding": [
         ("batch_var_vi", "Biến kỹ thuật", _case("batch_var", VARIABLES)),
         ("confounding_vi", "Mức trùng với loại ung thư",
          _case("confounding_level", {"strong": "Mạnh", "moderate": "Vừa", "weak": "Yếu", "negligible": "Không đáng kể"}))],
+    "mart_model_confusion": [
+        ("true_short", "Loại thật", "replace(true_project, 'TCGA-', '')"),
+        ("predicted_short", "Mô hình đoán", "replace(predicted_project, 'TCGA-', '')")],
     "mart_pc_association": [("variable_vi", "Biến", _case("variable", VARIABLES))],
     "mart_model_metrics": [("split_vi", "Cách chia dữ liệu",
                             _case("split", {"patient": "Theo bệnh nhân", "leave_tss_out": "Giấu nơi lấy mẫu"}))],
@@ -131,6 +145,12 @@ class Chart:
     extra: dict = field(default_factory=dict)
     limit: int = 1000
     order_desc: bool = True
+
+    def __post_init__(self):
+        # charts show the short project code; the reference list (ct_names) keeps the full GDC id as its key
+        if self.key != "ct_names":
+            self.dims = [PROJECT_SHORT if d == "project_id" else f"{d}_short" if d in PROJECT_TEXT else d
+                         for d in self.dims]
 
     @property
     def uuid(self) -> str:
@@ -234,15 +254,25 @@ CHARTS = [
           dims=[{"expressionType": "SQL", "label": "Pipeline", "sqlExpression": "model || ' + ' || selector"}, "split_vi"],
           metrics=[metric("Độ chính xác cân bằng", "MAX(balanced_accuracy_multi_site)")],
           where=[latest, "model <> 'majority'", "seed = 42"]),
-    Chart("mg_confusion", f"Loại nào bị nhầm thành loại nào {REPORTED}", "mart_model_confusion",
-          "heatmap_v2", "BQ-10", dims=["predicted_project", "true_project"], metrics=[metric("Số mẫu", "SUM(n)")],
-          where=[latest, f"run_name = '{REPORTED_RUN}'"], limit=2000),
+    Chart("mg_confusion", "Thống kê số mẫu phân loại nhầm (Cột - giá trị mô hình dự đoán, Hàng - giá trị thật của mẫu)", "mart_model_confusion", "heatmap_v2",
+          "Mô hình " + REPORTED.strip("()") + ". Hàng là loại ung thư thật, cột là loại mô hình đoán; chỉ gồm các ô nhầm "
+          "(không có đường chéo là các ca đoán đúng). Rê chuột vào ô để đọc số mẫu",
+          dims=["predicted_short", "true_short"], metrics=[metric("Số mẫu", "SUM(n)")],
+          where=[latest, f"run_name = '{REPORTED_RUN}'"], limit=2000,
+          # every label on both axes (-1 lets ECharts drop half), ACC at the top; labels are short codes (no "TCGA-")
+          extra={"xscale_interval": 1, "yscale_interval": 1, "sort_y_axis": "alpha_desc",
+                 "left_margin": 50, "bottom_margin": 50}),
     Chart("mg_f1", f"Điểm F1 theo loại ung thư {REPORTED}", "mart_model_class_metrics", "echarts_timeseries_bar", "BQ-09",
           dims=["project_id"], metrics=[metric("Điểm F1", "MAX(f1)")], where=[latest, f"run_name = '{REPORTED_RUN}'"],
           order_desc=False),
-    Chart("mg_sample_type", f"Độ đúng theo loại mẫu {REPORTED}", "mart_model_by_sample_type",
-          "echarts_timeseries_bar", "user request", dims=["sample_type_vi"],
-          metrics=[metric("Tỷ lệ đúng", "MAX(accuracy)")], where=[latest, f"run_name = '{REPORTED_RUN}'"]),
+    # Removed from the dashboard (2026-12-17): sample type is confounded with cancer type (03 = all LAML,
+    # 06 = all SKCM) and only SKCM has two usable types. Restore by uncommenting and re-adding it to DASHBOARDS.
+    # Chart("mg_sample_type", f"Độ đúng theo loại mẫu {REPORTED}: cẩn thận, lẫn với loại ung thư",
+    #       "mart_model_by_sample_type", "echarts_timeseries_bar",
+    #       "Mẫu 03 toàn LAML và mẫu 06 toàn SKCM, nên các cột đo loại ung thư chứ không đo loại mẫu; "
+    #       "cột có ít mẫu thì kém tin cậy", dims=["sample_type_vi", "sample_type_note_vi"],
+    #       metrics=[metric("Tỷ lệ đúng", "MAX(accuracy)")], where=[latest, f"run_name = '{REPORTED_RUN}'"],
+    #       extra={"stack": True, "show_legend": False}),
     Chart("mg_markers", f"Marker đã biết trong 25 gene đứng đầu mỗi loại {REPORTED}", "mart_marker_recovery", "table",
           "BQ-08", dims=["project_id", "n_markers", "n_found", "markers_found", "best_rank"],
           where=[latest, f"run_name = '{REPORTED_RUN}'"]),
@@ -300,7 +330,7 @@ DASHBOARDS = {
     "models-genes": ("Mô hình và gene", [
         ("md", '**Mô hình và gene (BQ-06 đến BQ-11).** Phân loại 33 loại ung thư, so với cách đoán loại đông nhất (độ chính xác cân bằng 0,03). *Chia theo bệnh nhân:* không bệnh nhân nào nằm ở cả hai phía. *Leave-TSS-out:* giấu hẳn một số nơi lấy mẫu; mức sụt nhỏ (khoảng 0,02, không tính LAML chỉ có một nơi) cho thấy mô hình dựa vào sinh học của mô. Các cặp hay nhầm là những loại gần nhau về sinh học.', 12, 16),
         [("mg_runs", 12, 45)],
-        [("mg_split", 6, 55), ("mg_sample_type", 6, 55)],
+        [("mg_split", 12, 55)],
         [("mg_confusion", 7, 80), ("mg_f1", 5, 80)],
         [("mg_markers", 6, 60), ("mg_stable", 6, 60)],
         [("mg_top_genes", 12, 60)],
@@ -329,7 +359,13 @@ def _columns(table: str) -> list[dict]:
              "is_active": True, "type": data_type.upper(), "advanced_data_type": None,
              "groupby": data_type not in ("double", "real"), "filterable": True, "expression": None,
              "description": None, "python_date_format": None, "extra": None} for name, data_type in rows]
-    for name, header, sql in CALCULATED.get(table, []):
+    calculated = list(CALCULATED.get(table, []))
+    if any(name == "project_id" for name, _ in rows):   # short code ("READ") for display; the data keeps TCGA-READ
+        calculated.append((PROJECT_SHORT, LABELS["project_id"], "replace(project_id, 'TCGA-', '')"))
+    for name, _ in rows:
+        if name in PROJECT_TEXT:
+            calculated.append((f"{name}_short", LABELS.get(name), f"replace({name}, 'TCGA-', '')"))
+    for name, header, sql in calculated:
         columns.append({"column_name": name, "verbose_name": header, "is_dttm": False, "is_active": True,
                         "type": "VARCHAR", "advanced_data_type": None, "groupby": True, "filterable": True,
                         "expression": sql, "description": None, "python_date_format": None, "extra": None})

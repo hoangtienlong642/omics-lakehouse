@@ -1,5 +1,6 @@
-slice_name: Loại nào bị nhầm thành loại nào (logreg + ANOVA-L1)
-description: 'BQ-10. Nguồn: gold.mart_model_confusion.'
+slice_name: Thống kê số mẫu phân loại nhầm (Cột - giá trị mô hình dự đoán, Hàng - giá trị thật của mẫu)
+description: 'Mô hình logreg + ANOVA-L1. Hàng là loại ung thư thật, cột là loại mô hình đoán; chỉ gồm các ô nhầm (không có
+  đường chéo là các ca đoán đúng). Rê chuột vào ô để đọc số mẫu. Nguồn: gold.mart_model_confusion.'
 certified_by: null
 certification_details: null
 viz_type: heatmap_v2
@@ -21,8 +22,8 @@ params:
     comparator: null
     filterOptionName: f_40cc7b1b
   row_limit: 2000
-  x_axis: predicted_project
-  groupby: true_project
+  x_axis: predicted_short
+  groupby: true_short
   metric:
     expressionType: SQL
     sqlExpression: SUM(n)
@@ -30,13 +31,17 @@ params:
     optionName: metric_35ce8646
     hasCustomLabel: true
   sort_x_axis: alpha_asc
-  sort_y_axis: alpha_asc
+  sort_y_axis: alpha_desc
   normalize_across: heatmap
   linear_color_scheme: superset_seq_1
   show_legend: true
   show_values: false
   xAxisLabelRotation: 45
-query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["predicted_project", "true_project"],
+  xscale_interval: 1
+  yscale_interval: 1
+  left_margin: 50
+  bottom_margin: 50
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["predicted_short", "true_short"],
   "metrics": [{"expressionType": "SQL", "sqlExpression": "SUM(n)", "label": "S\u1ed1 m\u1eabu", "optionName": "metric_35ce8646",
   "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression": "SUM(n)", "label": "S\u1ed1
   m\u1eabu", "optionName": "metric_35ce8646", "hasCustomLabel": true}, false]], "row_limit": 2000, "extras": {"where": "(is_latest)
@@ -45,10 +50,11 @@ query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "quer
   "heatmap_v2", "adhoc_filters": [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "is_latest", "subject": null,
   "operator": null, "comparator": null, "filterOptionName": "f_e6d03890"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression":
   "run_name = ''logreg-anova_l1-patient-s42''", "subject": null, "operator": null, "comparator": null, "filterOptionName":
-  "f_40cc7b1b"}], "row_limit": 2000, "x_axis": "predicted_project", "groupby": "true_project", "metric": {"expressionType":
-  "SQL", "sqlExpression": "SUM(n)", "label": "S\u1ed1 m\u1eabu", "optionName": "metric_35ce8646", "hasCustomLabel": true},
-  "sort_x_axis": "alpha_asc", "sort_y_axis": "alpha_asc", "normalize_across": "heatmap", "linear_color_scheme": "superset_seq_1",
-  "show_legend": true, "show_values": false, "xAxisLabelRotation": 45}, "result_format": "json", "result_type": "full"}'
+  "f_40cc7b1b"}], "row_limit": 2000, "x_axis": "predicted_short", "groupby": "true_short", "metric": {"expressionType": "SQL",
+  "sqlExpression": "SUM(n)", "label": "S\u1ed1 m\u1eabu", "optionName": "metric_35ce8646", "hasCustomLabel": true}, "sort_x_axis":
+  "alpha_asc", "sort_y_axis": "alpha_desc", "normalize_across": "heatmap", "linear_color_scheme": "superset_seq_1", "show_legend":
+  true, "show_values": false, "xAxisLabelRotation": 45, "xscale_interval": 1, "yscale_interval": 1, "left_margin": 50, "bottom_margin":
+  50}, "result_format": "json", "result_type": "full"}'
 cache_timeout: null
 uuid: 2f41a213-a46d-559f-834e-2463e5e59269
 version: 1.0.0
