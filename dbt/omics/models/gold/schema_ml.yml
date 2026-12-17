@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: mart_model_metrics
+    config:
+      tags: [ml_results]
+    description: >
+      One row per experiment run (MLflow run id = run_id): pooled out-of-fold metrics with their fold
+      spread, the majority baseline of the same data (lift_over_baseline, BR-17) and, for patient-split
+      runs, how much balanced accuracy is lost when whole tissue source sites are held out
+      (drop_under_leave_tss_out, BR-18): the larger the drop, the more the model relied on site batch.
+    columns:
+      - {name: run_id, data_type: varchar, data_tests: [unique, not_null]}
+      - {name: run_name, data_type: varchar}
+      - {name: tier, data_type: varchar}
+      - name: split
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [patient, leave_tss_out]
+      - {name: model, data_type: varchar, data_tests: [not_null]}
+      - {name: selector, data_type: varchar}
+      - {name: k, data_type: integer}
+      - {name: n_splits, data_type: integer}
+      - {name: seed, data_type: integer, data_tests: [not_null]}
+      - {name: n_samples, data_type: integer}
+      - {name: n_classes, data_type: integer}
+      - {name: accuracy, data_type: double}
+      - {name: accuracy_std, data_type: double}
+      - {name: balanced_accuracy, data_type: double, data_tests: [not_null]}
+      - {name: balanced_accuracy_std, data_type: double}
+      - {name: macro_f1, data_type: double}
+      - {name: macro_f1_std, data_type: double}
+      - {name: roc_auc_ovr, data_type: double}
+      - {name: stability_jaccard, data_type: double}
+      - {name: fit_seconds, data_type: double}
+      - {name: baseline_balanced_accuracy, data_type: double}
+      - {name: lift_over_baseline, data_type: double}
+      - {name: drop_under_leave_tss_out, data_type: double}
+      - name: balanced_accuracy_multi_site
+        description: Balanced accuracy over the projects sampled at 2+ sites (all but LAML).
+        data_type: double
+      - {name: n_multi_site_classes, data_type: bigint}
+      - name: drop_under_leave_tss_out_multi_site
+        description: The honest site-batch measure - same drop, without the single-site artefact.
+        data_type: double
+      - {name: silver_snapshot_id, data_type: bigint, data_tests: [not_null]}
+      - {name: cohort_snapshot_id, data_type: bigint, data_tests: [not_null]}
+      - {name: code_version, data_type: varchar, data_tests: [not_null]}
+      - {name: created_at, data_type: timestamp(6) with time zone}
+      - {name: is_latest, data_type: boolean}
+
+  - name: mart_model_class_metrics
+    config:
+      tags: [ml_results]
+    columns:
+      - {name: run_id, data_type: varchar, data_tests: [not_null]}
+      - {name: run_name, data_type: varchar}
+      - {name: split, data_type: varchar}
+      - {name: model, data_type: varchar}
+      - {name: selector, data_type: varchar}
+      - {name: is_latest, data_type: boolean}
+      - {name: project_id, data_type: varchar, data_tests: [not_null]}
+      - {name: precision, data_type: double}
+      - {name: recall, data_type: double}
+      - {name: f1, data_type: double}
+      - {name: support, data_type: integer}
+
+  - name: mart_model_confusion
+    config:
+      tags: [ml_results]
+    columns:
+      - {name: run_id, data_type: varchar, data_tests: [not_null]}
+      - {name: run_name, data_type: varchar}
+      - {name: split, data_type: varchar}
+      - {name: model, data_type: varchar}
+      - {name: selector, data_type: varchar}
+      - {name: is_latest, data_type: boolean}
+      - {name: true_project, data_type: varchar, data_tests: [not_null]}
+      - {name: predicted_project, data_type: varchar, data_tests: [not_null]}
+      - {name: n, data_type: integer}
+      - {name: share_of_true, data_type: double}
+      - {name: rank_in_run, data_type: bigint}
+
+  - name: mart_model_by_sample_type
+    config:
+      tags: [ml_results]
+    columns:
+      - {name: run_id, data_type: varchar, data_tests: [not_null]}
+      - {name: run_name, data_type: varchar}
+      - {name: split, data_type: varchar}
+      - {name: model, data_type: varchar}
+      - {name: selector, data_type: varchar}
+      - {name: is_latest, data_type: boolean}
+      - {name: sample_type_code, data_type: varchar, data_tests: [not_null]}
+      - {name: n, data_type: bigint}
+      - {name: accuracy, data_type: double}
+
+  - name: mart_feature_stability
+    config:
+      tags: [ml_results]
+    columns:
+      - {name: run_id, data_type: varchar, data_tests: [not_null]}
+      - {name: run_name, data_type: varchar}
+      - {name: split, data_type: varchar}
+      - {name: model, data_type: varchar}
+      - {name: is_latest, data_type: boolean}
+      - {name: stability_jaccard, data_type: double}
+      - {name: method, data_type: varchar}
+      - {name: gene_id, data_type: varchar, data_tests: [not_null]}
+      - {name: hgnc_symbol, data_type: varchar}
+      - {name: n_folds_selected, data_type: bigint}
+      - {name: selection_frequency, data_type: double}
+      - {name: is_known_marker, data_type: boolean}
+
+  - name: mart_feature_importance
+    config:
+      tags: [ml_results]
+    columns:
+      - {name: run_id, data_type: varchar, data_tests: [not_null]}
+      - {name: run_name, data_type: varchar}
+      - {name: model, data_type: varchar}
+      - {name: selector, data_type: varchar}
+      - {name: is_latest, data_type: boolean}
+      - {name: project_id, data_type: varchar, data_tests: [not_null]}
+      - {name: rank, data_type: integer}
+      - {name: gene_id, data_type: varchar, data_tests: [not_null]}
+      - {name: hgnc_symbol, data_type: varchar}
+      - {name: importance, data_type: double}
+      - {name: is_marker_for_project, data_type: boolean}
+
+  - name: mart_marker_recovery
+    config:
+      tags: [ml_results]
+    description: >
+      BQ-08: for each run with per-class genes (logistic regression) and each cancer type with known
+      tissue markers (silver.ref_marker_genes), how many markers rank among that class's top 25 genes.
+    columns:
+      - {name: run_id, data_type: varchar, data_tests: [not_null]}
+      - {name: run_name, data_type: varchar}
+      - {name: model, data_type: varchar}
+      - {name: selector, data_type: varchar}
+      - {name: is_latest, data_type: boolean}
+      - {name: project_id, data_type: varchar, data_tests: [not_null]}
+      - {name: n_markers, data_type: bigint}
+      - {name: n_found, data_type: bigint}
+      - {name: markers_found, data_type: varchar}
+      - {name: best_rank, data_type: integer}

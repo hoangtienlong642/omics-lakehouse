@@ -23,3 +23,5 @@ make experiment-full
 `make ml-inputs` dựng dữ liệu đầu vào `silver.expression_long` và `gold.ml_cohort`. Có thể bắt đầu từ `make experiment` nếu hai bảng này đã được dựng. Mức `fast` chạy Logistic Regression, Random Forest và baseline để so sánh. Mức `full` thêm các lượt Logistic Regression với ANOVA + L1 và seed bổ sung. `make baseline` chạy riêng baseline lớp đa số.
 
 Mở MLflow tại `http://localhost:5050` và chọn experiment `omics-pancancer`. Dùng `run_id` để đối chiếu kết quả với sáu bảng `ml.ml_*` trong Iceberg.
+
+Sau khi thực nghiệm tạo bảng `ml.*`, chạy `make ml-marts` để dựng các bảng Gold cho dashboard **Mô hình và gene** trên Superset.

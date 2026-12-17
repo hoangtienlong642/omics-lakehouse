@@ -30,3 +30,8 @@ experiment:
 
 experiment-full:
 	$(TOOLS) env SPARK_DRIVER_MEMORY=1536m python -m ml.run_experiment --tier full
+
+.PHONY: ml-marts
+ml-marts:
+	$(TOOLS) dbt seed --project-dir dbt/omics --select ref_marker_genes
+	$(TOOLS) bash scripts/build_batched.sh gold_ml

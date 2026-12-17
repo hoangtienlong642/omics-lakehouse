@@ -21,3 +21,16 @@ sources:
         description: Newest hub version per manifest file (ingestion/release_check.py).
       - name: ingest_audit
         description: One row per load / gate attempt (ingestion/audit.py); the current Bronze load of a project is its newest 'loaded' expression row.
+
+  - name: ml
+    database: iceberg
+    schema: ml
+    description: Results written back by the Spark/Python ML jobs (svc_ml), one run id + Silver snapshot per row.
+    tables:
+      - name: ml_runs
+        description: One row per experiment run (Task 14); run_id = the MLflow run id.
+      - name: ml_class_metrics
+      - name: ml_confusion
+      - name: ml_selected_features
+      - name: ml_predictions
+      - name: ml_feature_importance
