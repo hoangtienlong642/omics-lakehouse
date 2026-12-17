@@ -21,7 +21,7 @@ params:
     comparator: null
     filterOptionName: f_a809cfff
   row_limit: 1000
-  x_axis: project_id
+  x_axis: project_short
   groupby: []
   metrics:
   - expressionType: SQL
@@ -37,7 +37,7 @@ params:
   y_axis_format: SMART_NUMBER
   x_axis_title_margin: 30
   xAxisLabelRotation: 45
-query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_id"], "metrics":
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_short"], "metrics":
   [{"expressionType": "SQL", "sqlExpression": "MAX(f1)", "label": "\u0110i\u1ec3m F1", "optionName": "metric_7f584f2c", "hasCustomLabel":
   true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression": "MAX(f1)", "label": "\u0110i\u1ec3m F1",
   "optionName": "metric_7f584f2c", "hasCustomLabel": true}, true]], "row_limit": 1000, "extras": {"where": "(is_latest) AND
@@ -46,7 +46,7 @@ query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "quer
   "echarts_timeseries_bar", "adhoc_filters": [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "is_latest", "subject":
   null, "operator": null, "comparator": null, "filterOptionName": "f_a3fad268"}, {"expressionType": "SQL", "clause": "WHERE",
   "sqlExpression": "run_name = ''logreg-anova_l1-patient-s42''", "subject": null, "operator": null, "comparator": null, "filterOptionName":
-  "f_a809cfff"}], "row_limit": 1000, "x_axis": "project_id", "groupby": [], "metrics": [{"expressionType": "SQL", "sqlExpression":
+  "f_a809cfff"}], "row_limit": 1000, "x_axis": "project_short", "groupby": [], "metrics": [{"expressionType": "SQL", "sqlExpression":
   "MAX(f1)", "label": "\u0110i\u1ec3m F1", "optionName": "metric_7f584f2c", "hasCustomLabel": true}], "orientation": "vertical",
   "x_axis_sort": "\u0110i\u1ec3m F1", "x_axis_sort_asc": true, "show_legend": true, "rich_tooltip": true, "y_axis_format":
   "SMART_NUMBER", "x_axis_title_margin": 30, "xAxisLabelRotation": 45}, "result_format": "json", "result_type": "full"}'
