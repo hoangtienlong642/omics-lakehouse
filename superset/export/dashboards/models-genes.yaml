@@ -102,7 +102,7 @@ position:
       height: 55
       chartId: 0
       uuid: 0d6ccb04-e9b3-5983-acdd-5df60e66d081
-      sliceName: Chia theo bệnh nhân so với leave-TSS-out (loại có từ 2 nơi lấy mẫu)
+      sliceName: Độ chính xác khi giấu nơi lấy mẫu so với chia theo bệnh nhân
   ROW-3:
     type: ROW
     id: ROW-3

@@ -195,6 +195,8 @@ class Chart:
         else:
             columns, metrics = self.dims, self.metrics
         orderby = [[metrics[0], not self.order_desc]] if metrics and columns else []
+        if not metrics:   # raw table: same order the chart itself uses (order_by_cols = ["column", ascending])
+            orderby = [json.loads(o) for o in self.extra.get("order_by_cols", [])]
         return {"columns": columns, "metrics": metrics, "filters": [], "orderby": orderby, "row_limit": self.limit,
                 "extras": {"where": " AND ".join(f"({w})" for w in self.where), "having": ""},
                 "time_range": "No filter", "is_timeseries": False, "annotation_layers": [], "url_params": {},
@@ -245,15 +247,35 @@ CHARTS = [
           where=["scope <> 'all'", "variable = 'tss'", "component = 1"]),
     # ---- Models & Genes (BQ-06..BQ-11)
     Chart("mg_runs", "Các lần chạy mô hình và mức sụt khi leave-TSS-out", "mart_model_metrics", "table",
-          "BQ-09/BQ-11", dims=["run_name", "split_vi", "n_samples", "balanced_accuracy", "macro_f1", "roc_auc_ovr",
-                               "lift_over_baseline", "balanced_accuracy_multi_site",
-                               "drop_under_leave_tss_out_multi_site", "stability_jaccard", "created_at"],
-          where=[latest]),
-    Chart("mg_split", "Chia theo bệnh nhân so với leave-TSS-out (loại có từ 2 nơi lấy mẫu)",
-          "mart_model_metrics", "echarts_timeseries_bar", "BQ-09/BQ-11",
-          dims=[{"expressionType": "SQL", "label": "Pipeline", "sqlExpression": "model || ' + ' || selector"}, "split_vi"],
+          "BQ-09/BQ-11; sắp theo độ chính xác cân bằng giảm dần, dòng xanh là mô hình dùng cho các chart bên dưới. "
+          "Đã ẩn số mẫu (luôn 10343) và giờ chạy",
+          dims=["run_name", "split_vi", "balanced_accuracy", "macro_f1", "roc_auc_ovr", "lift_over_baseline",
+                "balanced_accuracy_multi_site", "drop_under_leave_tss_out_multi_site", "stability_jaccard"],
+          where=[latest],
+          extra={"order_by_cols": [json.dumps(["balanced_accuracy", False])],
+                 "show_cell_bars": False,   # the green bars compete with the highlighted row
+                 "column_config": {c: {"d3NumberFormat": ".3f"} for c in (
+                     "balanced_accuracy", "macro_f1", "roc_auc_ovr", "lift_over_baseline",
+                     "balanced_accuracy_multi_site", "drop_under_leave_tss_out_multi_site", "stability_jaccard")},
+                 # columnFormatting ENTIRE_ROW paints the whole row (toAllRow alone only tinted the run_name cell)
+                 "conditional_formatting": [{"column": "run_name", "operator": "=", "targetValue": REPORTED_RUN,
+                                             "colorScheme": "#bfe3b4", "toAllRow": True,
+                                             "columnFormatting": "ENTIRE_ROW"}]}),
+    Chart("mg_split", "Độ chính xác khi giấu nơi lấy mẫu so với chia theo bệnh nhân",
+          "mart_model_metrics", "echarts_timeseries_bar",
+          "BQ-09/BQ-11; chỉ tính các loại ung thư có từ 2 nơi lấy mẫu (loại chỉ có một nơi, như LAML, bị bỏ vì "
+          "không thể đoán khi giấu nơi đó). Độ chính xác cân bằng; chênh lệch nhỏ cho thấy mô hình dựa vào sinh học "
+          "của mô hơn là nơi lấy mẫu",
+          dims=[{"expressionType": "SQL", "label": "Pipeline",
+                 "sqlExpression": _case("model", {"logreg": "Logistic Regression", "rf": "Random Forest"}) + " || ' + ' || "
+                                  + _case("selector", {"anova": "ANOVA", "anova_l1": "ANOVA-L1", "variance": "Variance"})},
+                "split_vi"],
           metrics=[metric("Độ chính xác cân bằng", "MAX(balanced_accuracy_multi_site)")],
-          where=[latest, "model <> 'majority'", "seed = 42"]),
+          where=[latest, "model <> 'majority'", "seed = 42"],
+          # wide chart, 4 short labels: horizontal; values on top of the bars. With a series split the x order
+          # comes from x_axis_sort = how to aggregate the series ("max"), not from a metric label
+          extra={"xAxisLabelRotation": 0, "show_value": True, "y_axis_format": ".3f",
+                 "x_axis_sort": "max", "x_axis_sort_asc": False}),
     Chart("mg_confusion", "Thống kê số mẫu phân loại nhầm (Cột - giá trị mô hình dự đoán, Hàng - giá trị thật của mẫu)", "mart_model_confusion", "heatmap_v2",
           "Mô hình " + REPORTED.strip("()") + ". Hàng là loại ung thư thật, cột là loại mô hình đoán; chỉ gồm các ô nhầm "
           "(không có đường chéo là các ca đoán đúng). Rê chuột vào ô để đọc số mẫu",

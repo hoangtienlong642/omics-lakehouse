@@ -19,12 +19,12 @@ params:
   - '["priority", true]'
   server_pagination: false
 query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["priority", "severity",
-  "project_short", "issue", "detail", "recommended_action"], "metrics": [], "filters": [], "orderby": [], "row_limit": 1000,
-  "extras": {"where": "", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params":
-  {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "table", "adhoc_filters":
-  [], "row_limit": 1000, "query_mode": "raw", "all_columns": ["priority", "severity", "project_short", "issue", "detail",
-  "recommended_action"], "order_by_cols": ["[\"priority\", true]"], "server_pagination": false}, "result_format": "json",
-  "result_type": "full"}'
+  "project_short", "issue", "detail", "recommended_action"], "metrics": [], "filters": [], "orderby": [["priority", true]],
+  "row_limit": 1000, "extras": {"where": "", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers":
+  [], "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type":
+  "table", "adhoc_filters": [], "row_limit": 1000, "query_mode": "raw", "all_columns": ["priority", "severity", "project_short",
+  "issue", "detail", "recommended_action"], "order_by_cols": ["[\"priority\", true]"], "server_pagination": false}, "result_format":
+  "json", "result_type": "full"}'
 cache_timeout: null
 uuid: 28bcda21-03c1-54b9-926a-c25e81ebc616
 version: 1.0.0

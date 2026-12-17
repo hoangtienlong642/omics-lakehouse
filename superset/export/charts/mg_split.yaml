@@ -1,5 +1,7 @@
-slice_name: Chia theo bệnh nhân so với leave-TSS-out (loại có từ 2 nơi lấy mẫu)
-description: 'BQ-09/BQ-11. Nguồn: gold.mart_model_metrics.'
+slice_name: Độ chính xác khi giấu nơi lấy mẫu so với chia theo bệnh nhân
+description: 'BQ-09/BQ-11; chỉ tính các loại ung thư có từ 2 nơi lấy mẫu (loại chỉ có một nơi, như LAML, bị bỏ vì không thể
+  đoán khi giấu nơi đó). Độ chính xác cân bằng; chênh lệch nhỏ cho thấy mô hình dựa vào sinh học của mô hơn là nơi lấy mẫu.
+  Nguồn: gold.mart_model_metrics.'
 certified_by: null
 certification_details: null
 viz_type: echarts_timeseries_bar
@@ -31,7 +33,9 @@ params:
   x_axis:
     expressionType: SQL
     label: Pipeline
-    sqlExpression: model || ' + ' || selector
+    sqlExpression: CASE model WHEN 'logreg' THEN 'Logistic Regression' WHEN 'rf' THEN 'Random Forest' ELSE CAST(model AS varchar)
+      END || ' + ' || CASE selector WHEN 'anova' THEN 'ANOVA' WHEN 'anova_l1' THEN 'ANOVA-L1' WHEN 'variance' THEN 'Variance'
+      ELSE CAST(selector AS varchar) END
   groupby:
   - split_vi
   metrics:
@@ -41,30 +45,35 @@ params:
     optionName: metric_bc122007
     hasCustomLabel: true
   orientation: vertical
-  x_axis_sort: Độ chính xác cân bằng
+  x_axis_sort: max
   x_axis_sort_asc: false
   show_legend: true
   rich_tooltip: true
-  y_axis_format: SMART_NUMBER
+  y_axis_format: .3f
   x_axis_title_margin: 30
-  xAxisLabelRotation: 45
+  xAxisLabelRotation: 0
+  show_value: true
 query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": [{"expressionType": "SQL",
-  "label": "Pipeline", "sqlExpression": "model || '' + '' || selector"}, "split_vi"], "metrics": [{"expressionType": "SQL",
-  "sqlExpression": "MAX(balanced_accuracy_multi_site)", "label": "\u0110\u1ed9 ch\u00ednh x\u00e1c c\u00e2n b\u1eb1ng", "optionName":
-  "metric_bc122007", "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression": "MAX(balanced_accuracy_multi_site)",
-  "label": "\u0110\u1ed9 ch\u00ednh x\u00e1c c\u00e2n b\u1eb1ng", "optionName": "metric_bc122007", "hasCustomLabel": true},
-  false]], "row_limit": 1000, "extras": {"where": "(is_latest) AND (model <> ''majority'') AND (seed = 42)", "having": ""},
-  "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data":
-  {}, "applied_time_extras": {}}], "form_data": {"viz_type": "echarts_timeseries_bar", "adhoc_filters": [{"expressionType":
-  "SQL", "clause": "WHERE", "sqlExpression": "is_latest", "subject": null, "operator": null, "comparator": null, "filterOptionName":
-  "f_8296ef9d"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "model <> ''majority''", "subject": null, "operator":
-  null, "comparator": null, "filterOptionName": "f_d3b24a8f"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression":
-  "seed = 42", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_99203e9a"}], "row_limit": 1000,
-  "x_axis": {"expressionType": "SQL", "label": "Pipeline", "sqlExpression": "model || '' + '' || selector"}, "groupby": ["split_vi"],
-  "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(balanced_accuracy_multi_site)", "label": "\u0110\u1ed9 ch\u00ednh
-  x\u00e1c c\u00e2n b\u1eb1ng", "optionName": "metric_bc122007", "hasCustomLabel": true}], "orientation": "vertical", "x_axis_sort":
-  "\u0110\u1ed9 ch\u00ednh x\u00e1c c\u00e2n b\u1eb1ng", "x_axis_sort_asc": false, "show_legend": true, "rich_tooltip": true,
-  "y_axis_format": "SMART_NUMBER", "x_axis_title_margin": 30, "xAxisLabelRotation": 45}, "result_format": "json", "result_type":
+  "label": "Pipeline", "sqlExpression": "CASE model WHEN ''logreg'' THEN ''Logistic Regression'' WHEN ''rf'' THEN ''Random
+  Forest'' ELSE CAST(model AS varchar) END || '' + '' || CASE selector WHEN ''anova'' THEN ''ANOVA'' WHEN ''anova_l1'' THEN
+  ''ANOVA-L1'' WHEN ''variance'' THEN ''Variance'' ELSE CAST(selector AS varchar) END"}, "split_vi"], "metrics": [{"expressionType":
+  "SQL", "sqlExpression": "MAX(balanced_accuracy_multi_site)", "label": "\u0110\u1ed9 ch\u00ednh x\u00e1c c\u00e2n b\u1eb1ng",
+  "optionName": "metric_bc122007", "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression":
+  "MAX(balanced_accuracy_multi_site)", "label": "\u0110\u1ed9 ch\u00ednh x\u00e1c c\u00e2n b\u1eb1ng", "optionName": "metric_bc122007",
+  "hasCustomLabel": true}, false]], "row_limit": 1000, "extras": {"where": "(is_latest) AND (model <> ''majority'') AND (seed
+  = 42)", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params":
+  {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "echarts_timeseries_bar", "adhoc_filters":
+  [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "is_latest", "subject": null, "operator": null, "comparator":
+  null, "filterOptionName": "f_8296ef9d"}, {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "model <> ''majority''",
+  "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_d3b24a8f"}, {"expressionType": "SQL", "clause":
+  "WHERE", "sqlExpression": "seed = 42", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_99203e9a"}],
+  "row_limit": 1000, "x_axis": {"expressionType": "SQL", "label": "Pipeline", "sqlExpression": "CASE model WHEN ''logreg''
+  THEN ''Logistic Regression'' WHEN ''rf'' THEN ''Random Forest'' ELSE CAST(model AS varchar) END || '' + '' || CASE selector
+  WHEN ''anova'' THEN ''ANOVA'' WHEN ''anova_l1'' THEN ''ANOVA-L1'' WHEN ''variance'' THEN ''Variance'' ELSE CAST(selector
+  AS varchar) END"}, "groupby": ["split_vi"], "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(balanced_accuracy_multi_site)",
+  "label": "\u0110\u1ed9 ch\u00ednh x\u00e1c c\u00e2n b\u1eb1ng", "optionName": "metric_bc122007", "hasCustomLabel": true}],
+  "orientation": "vertical", "x_axis_sort": "max", "x_axis_sort_asc": false, "show_legend": true, "rich_tooltip": true, "y_axis_format":
+  ".3f", "x_axis_title_margin": 30, "xAxisLabelRotation": 0, "show_value": true}, "result_format": "json", "result_type":
   "full"}'
 cache_timeout: null
 uuid: 0d6ccb04-e9b3-5983-acdd-5df60e66d081
