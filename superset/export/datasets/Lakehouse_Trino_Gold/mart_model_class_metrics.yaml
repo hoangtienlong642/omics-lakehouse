@@ -1,0 +1,175 @@
+table_name: mart_model_class_metrics
+main_dttm_col: null
+description: 'BQ-09: precision, recall, F1 theo loại ung thư và lần chạy'
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: gold
+catalog: null
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: '{"certification": {"certified_by": "Nh\u00f3m n\u1ec1n t\u1ea3ng d\u1eef li\u1ec7u (dbt Gold, \u0111\u00e3 ki\u1ec3m
+  th\u1eed)", "details": "BQ-09: precision, recall, F1 theo lo\u1ea1i ung th\u01b0 v\u00e0 l\u1ea7n ch\u1ea1y"}}'
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: db0475bc-598b-5fae-af81-96e9d6f68701
+metrics:
+- metric_name: count
+  verbose_name: Số dòng
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: run_id
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: run_name
+  verbose_name: Lần chạy
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: split
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: model
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: selector
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: is_latest
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: project_id
+  verbose_name: Loại ung thư
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: precision
+  verbose_name: Precision (đoán là đúng)
+  is_dttm: false
+  is_active: true
+  type: DOUBLE
+  advanced_data_type: null
+  groupby: false
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: recall
+  verbose_name: Recall (nhận ra được)
+  is_dttm: false
+  is_active: true
+  type: DOUBLE
+  advanced_data_type: null
+  groupby: false
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: f1
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: DOUBLE
+  advanced_data_type: null
+  groupby: false
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: support
+  verbose_name: Số mẫu
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: project_short
+  verbose_name: Loại ung thư
+  is_dttm: false
+  is_active: true
+  type: VARCHAR
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: replace(project_id, 'TCGA-', '')
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: f94b4ed3-0ff8-5b4b-94c9-015bbd69fcd6

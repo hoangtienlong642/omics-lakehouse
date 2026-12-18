@@ -1,0 +1,73 @@
+slice_name: 'Ngưỡng tin cậy: tự nhận bao nhiêu, đúng bao nhiêu (logreg + ANOVA-L1)'
+description: 'decision. Nguồn: gold.mart_decision_threshold.'
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: is_latest
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_2ad4f446
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: run_name = 'logreg-anova_l1-patient-s42'
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_38e0190a
+  row_limit: 1000
+  x_axis: threshold_label
+  groupby: []
+  metrics:
+  - expressionType: SQL
+    sqlExpression: MAX(coverage)
+    label: Tỷ lệ tự nhận
+    optionName: metric_f083763a
+    hasCustomLabel: true
+  - expressionType: SQL
+    sqlExpression: MAX(accuracy_auto)
+    label: Đúng trong phần tự nhận
+    optionName: metric_2c6974a7
+    hasCustomLabel: true
+  - expressionType: SQL
+    sqlExpression: MAX(accuracy_review)
+    label: Đúng trong phần rà tay
+    optionName: metric_306f70fb
+    hasCustomLabel: true
+  orientation: vertical
+  x_axis_sort: threshold_label
+  x_axis_sort_asc: true
+  show_legend: true
+  rich_tooltip: true
+  y_axis_format: .0%
+  x_axis_title_margin: 30
+  xAxisLabelRotation: 45
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["threshold_label"], "metrics":
+  [{"expressionType": "SQL", "sqlExpression": "MAX(coverage)", "label": "T\u1ef7 l\u1ec7 t\u1ef1 nh\u1eadn", "optionName":
+  "metric_f083763a", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression": "MAX(accuracy_auto)", "label": "\u0110\u00fang
+  trong ph\u1ea7n t\u1ef1 nh\u1eadn", "optionName": "metric_2c6974a7", "hasCustomLabel": true}, {"expressionType": "SQL",
+  "sqlExpression": "MAX(accuracy_review)", "label": "\u0110\u00fang trong ph\u1ea7n r\u00e0 tay", "optionName": "metric_306f70fb",
+  "hasCustomLabel": true}], "filters": [], "orderby": [[{"expressionType": "SQL", "sqlExpression": "MAX(coverage)", "label":
+  "T\u1ef7 l\u1ec7 t\u1ef1 nh\u1eadn", "optionName": "metric_f083763a", "hasCustomLabel": true}, false]], "row_limit": 1000,
+  "extras": {"where": "(is_latest) AND (run_name = ''logreg-anova_l1-patient-s42'')", "having": ""}, "time_range": "No filter",
+  "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras":
+  {}}], "form_data": {"viz_type": "echarts_timeseries_bar", "adhoc_filters": [{"expressionType": "SQL", "clause": "WHERE",
+  "sqlExpression": "is_latest", "subject": null, "operator": null, "comparator": null, "filterOptionName": "f_2ad4f446"},
+  {"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "run_name = ''logreg-anova_l1-patient-s42''", "subject": null,
+  "operator": null, "comparator": null, "filterOptionName": "f_38e0190a"}], "row_limit": 1000, "x_axis": "threshold_label",
+  "groupby": [], "metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(coverage)", "label": "T\u1ef7 l\u1ec7 t\u1ef1
+  nh\u1eadn", "optionName": "metric_f083763a", "hasCustomLabel": true}, {"expressionType": "SQL", "sqlExpression": "MAX(accuracy_auto)",
+  "label": "\u0110\u00fang trong ph\u1ea7n t\u1ef1 nh\u1eadn", "optionName": "metric_2c6974a7", "hasCustomLabel": true}, {"expressionType":
+  "SQL", "sqlExpression": "MAX(accuracy_review)", "label": "\u0110\u00fang trong ph\u1ea7n r\u00e0 tay", "optionName": "metric_306f70fb",
+  "hasCustomLabel": true}], "orientation": "vertical", "x_axis_sort": "threshold_label", "x_axis_sort_asc": true, "show_legend":
+  true, "rich_tooltip": true, "y_axis_format": ".0%", "x_axis_title_margin": 30, "xAxisLabelRotation": 45}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 90b2b0db-64c3-5a81-9cba-0f7339a31ab0
+version: 1.0.0
+dataset_uuid: 996dc60a-615e-52fd-a09d-3faf1609c155

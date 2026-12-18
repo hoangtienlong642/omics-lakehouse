@@ -1,0 +1,45 @@
+slice_name: Các lần chạy mô hình và mức sụt khi leave-TSS-out
+description: 'BQ-09/BQ-11. Nguồn: gold.mart_model_metrics.'
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: is_latest
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_d4b55077
+  row_limit: 1000
+  query_mode: raw
+  all_columns:
+  - run_name
+  - split_vi
+  - n_samples
+  - balanced_accuracy
+  - macro_f1
+  - roc_auc_ovr
+  - lift_over_baseline
+  - balanced_accuracy_multi_site
+  - drop_under_leave_tss_out_multi_site
+  - stability_jaccard
+  - created_at
+  order_by_cols: []
+  server_pagination: false
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["run_name", "split_vi",
+  "n_samples", "balanced_accuracy", "macro_f1", "roc_auc_ovr", "lift_over_baseline", "balanced_accuracy_multi_site", "drop_under_leave_tss_out_multi_site",
+  "stability_jaccard", "created_at"], "metrics": [], "filters": [], "orderby": [], "row_limit": 1000, "extras": {"where":
+  "(is_latest)", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params":
+  {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "table", "adhoc_filters":
+  [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "is_latest", "subject": null, "operator": null, "comparator":
+  null, "filterOptionName": "f_d4b55077"}], "row_limit": 1000, "query_mode": "raw", "all_columns": ["run_name", "split_vi",
+  "n_samples", "balanced_accuracy", "macro_f1", "roc_auc_ovr", "lift_over_baseline", "balanced_accuracy_multi_site", "drop_under_leave_tss_out_multi_site",
+  "stability_jaccard", "created_at"], "order_by_cols": [], "server_pagination": false}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: 85b37f0e-1f4b-5d91-b814-c8e61707f028
+version: 1.0.0
+dataset_uuid: 1634bc84-c8b4-5890-89d6-6e633820101b

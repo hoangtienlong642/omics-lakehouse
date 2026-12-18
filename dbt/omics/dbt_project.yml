@@ -1,0 +1,35 @@
+name: omics
+version: "0.1.0"
+config-version: 2
+profile: omics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  # The 33 TCGA projects of the pan-cancer task (DQ-04).
+  tcga_projects: [TCGA-ACC, TCGA-BLCA, TCGA-BRCA, TCGA-CESC, TCGA-CHOL, TCGA-COAD, TCGA-DLBC, TCGA-ESCA,
+                  TCGA-GBM, TCGA-HNSC, TCGA-KICH, TCGA-KIRC, TCGA-KIRP, TCGA-LAML, TCGA-LGG, TCGA-LIHC,
+                  TCGA-LUAD, TCGA-LUSC, TCGA-MESO, TCGA-OV, TCGA-PAAD, TCGA-PCPG, TCGA-PRAD, TCGA-READ,
+                  TCGA-SARC, TCGA-SKCM, TCGA-STAD, TCGA-TGCT, TCGA-THCA, TCGA-THYM, TCGA-UCEC, TCGA-UCS, TCGA-UVM]
+
+models:
+  omics:
+    gold:
+      +schema: gold
+      +materialized: table
+      +on_table_exists: replace
+      +contract:
+        enforced: true
+    silver:
+      +schema: silver
+      +materialized: table
+      +on_table_exists: replace
+      +contract:
+        enforced: true
+
+seeds:
+  omics:
+    +schema: silver

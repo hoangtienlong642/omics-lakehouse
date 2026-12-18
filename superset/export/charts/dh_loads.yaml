@@ -1,0 +1,42 @@
+slice_name: Lần nạp và kết quả kiểm tra theo project
+description: 'BQ-02. Nguồn: gold.mart_data_health.'
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: project_id LIKE 'TCGA-%'
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_f913cb7a
+  row_limit: 1000
+  query_mode: raw
+  all_columns:
+  - project_short
+  - dataset_vi
+  - source_release
+  - last_loaded_at
+  - last_load_rows
+  - last_load_quarantined
+  - n_failed_loads
+  - gate_vi
+  - last_gate_at
+  order_by_cols: []
+  server_pagination: false
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": ["project_short", "dataset_vi",
+  "source_release", "last_loaded_at", "last_load_rows", "last_load_quarantined", "n_failed_loads", "gate_vi", "last_gate_at"],
+  "metrics": [], "filters": [], "orderby": [], "row_limit": 1000, "extras": {"where": "(project_id LIKE ''TCGA-%'')", "having":
+  ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {},
+  "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "table", "adhoc_filters": [{"expressionType":
+  "SQL", "clause": "WHERE", "sqlExpression": "project_id LIKE ''TCGA-%''", "subject": null, "operator": null, "comparator":
+  null, "filterOptionName": "f_f913cb7a"}], "row_limit": 1000, "query_mode": "raw", "all_columns": ["project_short", "dataset_vi",
+  "source_release", "last_loaded_at", "last_load_rows", "last_load_quarantined", "n_failed_loads", "gate_vi", "last_gate_at"],
+  "order_by_cols": [], "server_pagination": false}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 6aa390b9-2213-59cc-a523-88660bad10c5
+version: 1.0.0
+dataset_uuid: f812668d-5547-5c40-bf51-855e0deda8aa

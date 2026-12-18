@@ -1,0 +1,38 @@
+slice_name: Số project đạt cổng chất lượng
+description: 'BQ-02. Nguồn: gold.mart_data_health.'
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  adhoc_filters:
+  - expressionType: SQL
+    clause: WHERE
+    sqlExpression: dataset = 'expression'
+    subject: null
+    operator: null
+    comparator: null
+    filterOptionName: f_1f5eda04
+  row_limit: 1000
+  metric:
+    expressionType: SQL
+    sqlExpression: COUNT_IF(last_gate_status = 'gate_passed')
+    label: Số project đạt
+    optionName: metric_45907c65
+    hasCustomLabel: true
+  y_axis_format: SMART_NUMBER
+  header_font_size: 0.4
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": [], "metrics": [{"expressionType":
+  "SQL", "sqlExpression": "COUNT_IF(last_gate_status = ''gate_passed'')", "label": "S\u1ed1 project \u0111\u1ea1t", "optionName":
+  "metric_45907c65", "hasCustomLabel": true}], "filters": [], "orderby": [], "row_limit": 1000, "extras": {"where": "(dataset
+  = ''expression'')", "having": ""}, "time_range": "No filter", "is_timeseries": false, "annotation_layers": [], "url_params":
+  {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras": {}}], "form_data": {"viz_type": "big_number_total",
+  "adhoc_filters": [{"expressionType": "SQL", "clause": "WHERE", "sqlExpression": "dataset = ''expression''", "subject": null,
+  "operator": null, "comparator": null, "filterOptionName": "f_1f5eda04"}], "row_limit": 1000, "metric": {"expressionType":
+  "SQL", "sqlExpression": "COUNT_IF(last_gate_status = ''gate_passed'')", "label": "S\u1ed1 project \u0111\u1ea1t", "optionName":
+  "metric_45907c65", "hasCustomLabel": true}, "y_axis_format": "SMART_NUMBER", "header_font_size": 0.4}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 3d6b62f4-1627-5d1d-9367-1a70ab719aea
+version: 1.0.0
+dataset_uuid: f812668d-5547-5c40-bf51-855e0deda8aa

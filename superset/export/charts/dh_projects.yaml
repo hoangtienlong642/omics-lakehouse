@@ -1,0 +1,28 @@
+slice_name: Số loại ung thư
+description: 'BQ-01. Nguồn: gold.mart_cohort_overview.'
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  adhoc_filters: []
+  row_limit: 1000
+  metric:
+    expressionType: SQL
+    sqlExpression: COUNT(DISTINCT project_id)
+    label: Số loại
+    optionName: metric_cd3bb97c
+    hasCustomLabel: true
+  y_axis_format: SMART_NUMBER
+  header_font_size: 0.4
+query_context: '{"datasource": {"id": 0, "type": "table"}, "force": false, "queries": [{"columns": [], "metrics": [{"expressionType":
+  "SQL", "sqlExpression": "COUNT(DISTINCT project_id)", "label": "S\u1ed1 lo\u1ea1i", "optionName": "metric_cd3bb97c", "hasCustomLabel":
+  true}], "filters": [], "orderby": [], "row_limit": 1000, "extras": {"where": "", "having": ""}, "time_range": "No filter",
+  "is_timeseries": false, "annotation_layers": [], "url_params": {}, "custom_params": {}, "custom_form_data": {}, "applied_time_extras":
+  {}}], "form_data": {"viz_type": "big_number_total", "adhoc_filters": [], "row_limit": 1000, "metric": {"expressionType":
+  "SQL", "sqlExpression": "COUNT(DISTINCT project_id)", "label": "S\u1ed1 lo\u1ea1i", "optionName": "metric_cd3bb97c", "hasCustomLabel":
+  true}, "y_axis_format": "SMART_NUMBER", "header_font_size": 0.4}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: a2fe107a-fe4c-50e0-ad30-c868d7fac2da
+version: 1.0.0
+dataset_uuid: f29db370-602c-5cef-9260-a48a88e8c901
