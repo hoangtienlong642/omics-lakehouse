@@ -1,0 +1,65 @@
+# Masking policy as code (governance/compiler.py compiles it into Trino column rules).
+#
+# Two questions, two owners:
+#   1. "What kind of data is this column?"  -> classification, declared next to the column in dbt
+#      (config.meta.classification in dbt/omics/models/**/schema*.yml) so it shows in dbt docs.
+#      Tables dbt does not build (bronze, ml, audit) are classified under `external_tables` below.
+#   2. "What may each role see of each kind?" -> `roles` below (role x class -> allow | mask | deny).
+# Fail closed: a column of a protected table without a classification, a class a role has no decision
+# for, or a `mask` decision on a column without a technique stops the build of rules.json.
+version: 1
+
+classes:
+  direct_identifier: Points to one person on its own (TCGA participant / sample barcode).
+  quasi_identifier: Harmless alone, re-identifying in combination (age, diagnosis year, sex, race, cancer type).
+  sensitive_outcome: Precise health outcome or raw clinical record (survival / follow-up days).
+  clinical_attribute: Clinical description needed for analysis, weakly identifying (diagnosis, stage, site).
+  technical: Pipeline metadata, no information about the person (ingest_id, release, QC numbers).
+
+# Mask expressions (Trino SQL). {col} = the column; __PSEUDONYM_SALT__ is filled from .env by
+# `make trino-secrets`, so hashes of the public, enumerable TCGA barcodes cannot be recomputed.
+# `keep` = a quasi-identifier deliberately left in clear (needed for analysis); its risk is
+# measured instead (governance/reidentification.py, k-anonymity).
+techniques:
+  pseudonym_participant: "to_hex(sha256(to_utf8('__PSEUDONYM_SALT__' || {col})))"
+  pseudonym_sample: "concat('P', substr(to_hex(sha256(to_utf8('__PSEUDONYM_SALT__' || substr({col}, 1, 12)))), 1, 16), substr({col}, 13))"
+  decade_floor: "floor({col} / 10) * 10"
+  decade_int: "{col} / 10 * 10"
+  five_year_bin: "{col} / 5 * 5"
+  keep: null
+
+# Roles that see a de-identified view. Roles not listed here (bioinformatician, gym_researcher,
+# data_engineer, services) see protected tables in clear wherever rules.template.json lets them read.
+roles:
+  analyst:
+    direct_identifier: mask
+    quasi_identifier: mask
+    sensitive_outcome: deny
+    clinical_attribute: allow
+    technical: allow
+  data_steward:            # checks completeness, so keeps the outcome columns, never the identities
+    direct_identifier: mask
+    quasi_identifier: mask
+    sensitive_outcome: allow
+    clinical_attribute: allow
+    technical: allow
+
+# Tables the compiler emits column rules for (SELECT + masks) for every role above.
+# Adding a table here is how a finding of the access review is closed.
+protected_tables:
+  - silver.clinical
+
+# Columns of tables dbt does not build. Only sensitive columns are listed; the access review
+# treats the remaining columns of these tables as technical.
+external_tables:
+  bronze.expression_long:
+    sample_barcode: {classification: direct_identifier, mask: pseudonym_sample}
+  bronze.clinical_long:
+    sample_barcode: {classification: direct_identifier, mask: pseudonym_sample}
+    value: {classification: sensitive_outcome}          # every clinical field as raw text, survival days included
+  audit.quarantine:
+    raw_record: {classification: sensitive_outcome}     # the rejected source line, as is
+  ml.ml_predictions:
+    sample_id: {classification: direct_identifier, mask: pseudonym_sample}
+  ml.pca_scores:
+    sample_id: {classification: direct_identifier, mask: pseudonym_sample}
