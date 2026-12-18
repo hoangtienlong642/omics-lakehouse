@@ -171,11 +171,40 @@
       "user": "gym_researcher",
       "catalog": "iceberg",
       "schema": "silver|gold",
-      "table": "dim_sample|expression_long|clinical|ref_marker_genes|mart_cohort_overview|mart_qc_sample|mart_batch_effect|mart_data_health",
+      "table": "dim_sample|expression_long|clinical|ref_marker_genes|mart_cohort_overview|mart_qc_sample|mart_batch_effect|mart_data_health|mart_model_class_metrics|mart_feature_importance|mart_marker_recovery|mart_decision_class_trust|mart_decision_data_actions|mart_cancer_type",
       "privileges": [
         "SELECT"
       ],
       "filter": "project_id IN ('TCGA-BRCA', 'TCGA-OV', 'TCGA-UCEC')"
+    },
+    {
+      "user": "gym_researcher",
+      "catalog": "iceberg",
+      "schema": "gold",
+      "table": "mart_model_confusion",
+      "privileges": [
+        "SELECT"
+      ],
+      "filter": "true_project IN ('TCGA-BRCA', 'TCGA-OV', 'TCGA-UCEC')"
+    },
+    {
+      "user": "gym_researcher",
+      "catalog": "iceberg",
+      "schema": "gold",
+      "table": "mart_pc_association",
+      "privileges": [
+        "SELECT"
+      ],
+      "filter": "scope = 'all' OR scope IN ('TCGA-BRCA', 'TCGA-OV', 'TCGA-UCEC')"
+    },
+    {
+      "user": "gym_researcher",
+      "catalog": "iceberg",
+      "schema": "gold",
+      "table": "mart_batch_confounding|mart_model_metrics|mart_model_by_sample_type|mart_feature_stability|mart_decision_threshold|mart_decision_gene_shortlist|mart_pc_naming",
+      "privileges": [
+        "SELECT"
+      ]
     },
     {
       "user": "gym_researcher",
@@ -185,6 +214,13 @@
       "privileges": [
         "SELECT"
       ]
+    }
+  ],
+  "impersonation": [
+    {
+      "original_user": "superset",
+      "new_user": "analyst|bioinformatician|gym_researcher",
+      "allow": true
     }
   ]
 }

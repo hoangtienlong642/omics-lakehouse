@@ -1,3 +1,6 @@
+"""Idempotently create the `omics` Iceberg catalog in Polaris and let the root
+principal manage its content. Task 3 (security/polaris_bootstrap.py) builds the
+per-service principals on top of this."""
 import os
 import sys
 
@@ -6,10 +9,14 @@ import requests
 CATALOG = "omics"
 BASE_LOCATION = "s3://warehouse/omics"
 
+# Catalog properties the engines depend on. Trino always sends DROP TABLE with
+# purgeRequested=true (dbt drops its __dbt_tmp tables that way) and Polaris answers 403
+# unless this is enabled.
 CATALOG_PROPERTIES = {
     "default-base-location": BASE_LOCATION,
     "polaris.config.drop-with-purge.enabled": "true",
 }
+
 
 def _token(uri: str, client_id: str, secret: str) -> str:
     r = requests.post(
@@ -34,7 +41,8 @@ def _call(method: str, url: str, token: str, json: dict | None = None) -> None:
 def storage_config(s3_endpoint: str) -> dict:
     """Static S3 credentials: engines hold the RustFS key themselves, Polaris vends
     nothing (project decision: no credential vending). Polaris enforces table-level
-    privileges at the catalog"""
+    privileges at the catalog; it cannot stop an engine that reads files directly with
+    the S3 key -- a known weakness, see docs/governance.md."""
     return {
         "storageType": "S3", "allowedLocations": [BASE_LOCATION],
         "endpoint": s3_endpoint, "endpointInternal": s3_endpoint,
